@@ -108,7 +108,7 @@
         },
         "next": [
             "[JumpBack]RightDownExitOption",
-            "[JumpBack]HandleRewardDialog",
+            "[JumpBack]CloseRewardPopup",
             "QueenFamiliarRecord"
         ]
     },

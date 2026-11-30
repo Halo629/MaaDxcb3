@@ -182,7 +182,7 @@
 		"post_delay": 500,
 		"timeout": 3000,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"RetraceBanquetLotteryOutOfStock"
 		],
 		"on_error": [

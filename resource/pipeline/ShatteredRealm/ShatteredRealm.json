@@ -60,7 +60,7 @@
 		},
 		"next": [
 			"ShatteredRealmQuickChallengeError",
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]ConfirmButton"
 		]
 	},
@@ -265,7 +265,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"RuneSelectPageSwipeUp": {

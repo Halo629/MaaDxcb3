@@ -53,7 +53,7 @@
 		"custom_action": "FoodFestivalDonate",
 		"timeout": 5000,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"NotSelectFood",
 			"[JumpBack]ConfirmButton",
 			"[JumpBack]FoodFestivalFoodGrant"

@@ -6,11 +6,23 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"next": [
-			"DailyFarmCollectEntry",
+			"DailyFarmStart",
+			"[JumpBack]DailyFarmCollectEntry",
 			"DailyFarmDone",
 			"[JumpBack]SceneEnterMainPage"
 		],
 		"focus": {"Node.Recognition.Succeeded": "开始任务:农场生产产品"}
+	},
+	"DailyFarmStart": {
+		"desc": "农场任务开始",
+		"recognition": "And",
+		"all_of": ["InFarmPage"],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"next": [
+			"FarmAlreadySuperiorProduction",
+			"FarmNotSuperiorProduction"
+		]
 	},
 	"DailyFarmCollectEntry": {
 		"desc": "在主页有农场图标",
@@ -23,11 +35,15 @@
 			"time": 500,
 			"target": [260, 540, 200, 200],
 			"timeout": 2000
-		},
-		"next": [
-			"FarmAlreadySuperiorProduction",
-			"FarmNotSuperiorProduction"
-		]
+		}
+	},
+	"InFarmPage": {
+		"desc": "在农场页面",
+		"recognition": "TemplateMatch",
+		"template": "common/FarmPageIcon.png",
+		"roi": [2, 25, 440, 346],
+		"pre_delay": 0,
+		"post_delay": 0
 	},
 	"InFarmHarvestPage": {
 		"desc": "在农场收获页面",
@@ -172,7 +188,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"

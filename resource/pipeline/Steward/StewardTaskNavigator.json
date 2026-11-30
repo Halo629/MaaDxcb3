@@ -1,68 +1,413 @@
 {
-	"SceneEnterStewardTask": {
-		"desc": "从管家页面进入管家任务导航",
-		"pre_delay": 0,
-		"post_delay": 0,
-		"rate_limit": 0,
-		"next": [
-			"[Anchor]InStewardTaskPageAnchor",
-			"[JumpBack][Anchor]StewardTaskAnchor",
-			"[JumpBack]StewardTaskEntry",
-			"StewardTaskDone",
-			"[JumpBack]StewardPageSwipeUp",
-			"[JumpBack]StewardPageSwipeDown",
-			"[JumpBack]SceneEnterSteward"
-		]
-	},
-	"StewardTaskDone": {
-		"desc": "管家任务执行完成",
+	"StewarPageGotoCarriageshop": {
+		"desc": "识别黄色的马车商店",
 		"recognition": "And",
 		"all_of": [
-			"InStewardPage",
 			{
-				"recognition": "ColorMatch",
-				"method": 40,
-				"lower": [0, 0, 110],
-				"upper": [0, 0, 150],
-				"roi": "[Anchor]StewardTaskAnchor",
-				"count": 20
-			}
-		]
-	},
-	"StewardTaskEntry": {
-		"desc": "进入管家任务页面",
-		"recognition": "And",
-		"all_of": [
-			"InStewardPage",
-			{
-				"recognition": "ColorMatch",
-				"method": 40,
-				"lower": [19, 150, 200],
-				"upper": [35, 200, 255],
-				"roi": "[Anchor]StewardTaskAnchor",
-				"count": 20,
-				"sub_name": "StewardTaskBox"
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
 			},
 			{
 				"recognition": "OCR",
-				"expected": "前往",
-				"roi": "StewardTaskBox",
-				"roi_offset": [0, -20, 400, 40]
+				"expected": "马车商店|马车",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "Carriageshop"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "Carriageshop",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "Carriageshop",
+				"roi_offset": [46, -18, 334, 42]
 			}
 		],
-		"box_index": 2,
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
 		"action": "Click",
-		"post_wait_freezes": {
-			"time": 500,
-			"target": [260, 540, 400, 400],
-			"timeout": 3000
-		}
+		"timeout": 3000,
+		"next": [
+			"InCarriageShop"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
 	},
-	"StewardPageHasShrineWorkshop": {
-		"desc": "管家页面识别灵龛工坊",
+	"StewarPageGotoArcaneCell": {
+		"desc": "识别黄色的奥术灰烬",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "奥术灰烬|奥术|灰烬",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InArcaneCellPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoSectetCave": {
+		"desc": "识别黄色的秘境洞穴",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "秘境洞穴|秘境",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InSecretCavePage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoShrineWorkshop": {
+		"desc": "识别黄色的灵龛中的工坊",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "灵龛中的工坊|灵龛|工坊",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InShrineWorkshopPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoDailySoulMasterGuide": {
+		"desc": "识别黄色的每日魂师指南",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "每日魂师指南|日魂师指南",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InSoulMasterGuideDailyPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoWeeklySoulMasterGuide": {
+		"desc": "识别黄色的每周魂师指南",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "每周魂师指南|周魂师指南",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InSoulMasterGuideWeeklyPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoSkyreachTower": {
+		"desc": "识别黄色的通天塔",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "通天塔|通天",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InSkyreachTowerPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"test": {
 		"recognition": "OCR",
-		"expected": "灵龛中的工坊|工坊",
-		"roi": [94, 261, 525, 748]
+		"roi": [121, 405, 209, 27],
+		"roi_offset": [46, -18, 334, 42]
+	},
+	"StewarPageGotoWildSoulSearch": {
+		"desc": "识别黄色的荒魂搜索",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "荒魂搜索|荒魂",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InWildSoulPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"StewarPageGotoBibiqi": {
+		"desc": "识别黄色的比比奇",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": [483, 277, 139, 674],
+				"sub_name": "GotoButton"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "比比奇的坩埚|比比奇|坩埚",
+				"roi": "GotoButton",
+				"roi_offset": [-404, -11, 314, 23],
+				"sub_name": "TargetTask"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "TargetTask",
+				"count": 20
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "button/Goto.png",
+				"roi": "TargetTask",
+				"roi_offset": [46, -18, 334, 42]
+			}
+		],
+		"box_index": 3,
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"action": "Click",
+		"timeout": 3000,
+		"next": [
+			"InBibiqiPage"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
 	},
 	"StewardPageHasCarriageshop": {
 		"desc": "管家页面识别马车商店",
@@ -123,10 +468,18 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"next": [
-			"[Anchor]StewardPageHasTargetTaskAnchor",
+			"[Anchor]StewardPageGotoTargetTaskAnchor",
 			"[JumpBack]StewardPageSwipeDown",
 			"[JumpBack]StewardPageSwipeUp",
 			"__ScenePrivateNextTrue"
 		]
+	},
+	"StewardPageTargetTaskNotFound": {
+		"desc": "管家页面未找到目标任务",
+		"recognition": "And",
+		"all_of": ["InStewardPage"],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
 	}
 }

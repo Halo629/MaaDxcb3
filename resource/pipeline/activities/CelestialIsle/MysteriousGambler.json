@@ -282,7 +282,7 @@
         "action": "Click",
         "post_delay": 2000,
         "next": [
-            "[JumpBack]HandleRewardDialog",
+            "[JumpBack]CloseRewardPopup",
             "CenterScreenExitOption"
         ]
     },

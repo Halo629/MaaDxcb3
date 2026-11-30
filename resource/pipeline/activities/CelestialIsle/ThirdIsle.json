@@ -33,7 +33,7 @@
             0
         ],
         "next": [
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "NoMapMagnet"
         ]
     },
@@ -72,7 +72,7 @@
             "[JumpBack]GiantOutpostGetCardEvent",
             "GiantOutpostEntry",
             "[JumpBack]CenterScreenExitOption",
-            "[JumpBack]HandleRewardDialog"
+            "[JumpBack]CloseRewardPopup"
         ]
     },
     "GiantOutpostEntry": {
@@ -190,7 +190,7 @@
         },
         "next": [
             "[JumpBack]BattleEnd",
-            "HandleRewardDialog"
+            "CloseRewardPopup"
         ]
     },
     "TeleportToMainIsle": {

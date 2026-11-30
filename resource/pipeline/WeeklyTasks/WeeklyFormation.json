@@ -42,7 +42,7 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]FreeSandCollect",
 			"[JumpBack]RefineFormationEntry"
 		]
@@ -125,7 +125,7 @@
 		"next": [
 			"HasJadeNotEnoughDialog",
 			"[JumpBack]ConfirmButton",
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"WeeklySandBuyDone": {

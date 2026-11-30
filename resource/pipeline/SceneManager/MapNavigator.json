@@ -1167,7 +1167,7 @@
 		]
 	},
 	"MapListClickMinosIronWall": {
-		"desc": "地图列表点击至高之庭",
+		"desc": "地图列表点击米诺的铁壁之城",
 		"recognition": "And",
 		"all_of": [
 			"InOriginWordPage",
@@ -1190,6 +1190,24 @@
 		"timeout": 10000,
 		"next": [
 			"InMinosIronWallMap"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"NoResetMinosIronWall": {
+		"desc": "不重置米诺的铁壁之城",
+		"recognition": "Custom",
+		"custom_recognition": "CheckRoleInTargetMap",
+		"attach": {
+			"map_name": "米诺的铁壁之城|铁壁之城|铁壁",
+			"reset_flag": false
+		},
+		"timeout": 10000,
+		"next": [
+			"InMinosIronWallMap",
+			"[JumpBack]__ScenePrivateReturnRisk",
+			"[JumpBack]SceneBack"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"

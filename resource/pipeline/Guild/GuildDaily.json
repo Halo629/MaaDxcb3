@@ -75,7 +75,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"GuildChallengeBattle": {
@@ -100,7 +100,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]BattleAI"
 		]
 	},
@@ -222,7 +222,7 @@
 			"currencyNodeSub": "OathCountSub"
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CurrencyEnoughToPurchase",
 			"PurchaseDone"
 		]

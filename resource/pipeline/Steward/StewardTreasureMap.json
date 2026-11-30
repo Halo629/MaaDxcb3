@@ -20,7 +20,7 @@
 		"next": [
 			"[JumpBack]TreasureMapUpdateDialog",
 			"[JumpBack]TreasureMapCollect",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"TreasureMapDone"
 		]
 	},

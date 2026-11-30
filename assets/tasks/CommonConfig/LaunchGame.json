@@ -358,7 +358,8 @@
                 "Chenyuan",
                 "Kuangre",
                 "Tianyun",
-                "Xianzu"
+                "Xianzu",
+                "Shenying"
             ],
             "cases": [
                 {
@@ -379,6 +380,17 @@
                         "ServerConfigStart": {
                             "attach": {
                                 "soul_jielue": true
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Shenying",
+                    "label": "神影之魂",
+                    "pipeline_override": {
+                        "ServerConfigStart": {
+                            "attach": {
+                                "soul_shenying": true
                             }
                         }
                     }

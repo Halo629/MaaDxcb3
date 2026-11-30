@@ -205,7 +205,7 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]AlchemyActivityFreeCollect",
 			"AlchemyActivityFreeCollectDone",
 			"[JumpBack]AlchemyActivityGotoGiftPage"
@@ -257,7 +257,7 @@
 			"nodes": ["AlchemyActivityAlchemyPageCollect"]
 		},
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]ActivityCommonCollect",
 			"AlchemyActivityFeedbackDone",
 			"[JumpBack]AlchemyActivityGotoFeedbackPage"
@@ -298,7 +298,7 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]AlchemyActivityAlchemy",
 			"AlchemyActivityAlchemyDone",
 			"[JumpBack]AlchemyActivityGotoAlchemyPage"

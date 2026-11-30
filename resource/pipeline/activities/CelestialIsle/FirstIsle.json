@@ -77,7 +77,7 @@
         },
         "next": [
             "BarrelManOutpostEventHandle",
-            "[JumpBack]HandleRewardDialog",
+            "[JumpBack]CloseRewardPopup",
             "TeleportToSecondIsle"
         ]
     },

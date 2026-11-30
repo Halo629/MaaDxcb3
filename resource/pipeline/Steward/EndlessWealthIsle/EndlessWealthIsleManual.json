@@ -111,7 +111,7 @@
 		"next": [
 			"[JumpBack]BattleAI",
 			"[JumpBack]BattleEnd",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"AdventureRetry",
 			"[JumpBack]DiscardCurseEventEntry",
 			"[JumpBack]GreedSealEvent",

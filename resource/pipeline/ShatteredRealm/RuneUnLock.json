@@ -28,7 +28,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -89,7 +89,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -150,7 +150,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -211,7 +211,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -272,7 +272,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -333,7 +333,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -394,7 +394,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -455,7 +455,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -516,7 +516,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -577,7 +577,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -638,7 +638,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -699,7 +699,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -760,7 +760,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -821,7 +821,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -882,7 +882,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -943,7 +943,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1004,7 +1004,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1065,7 +1065,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1126,7 +1126,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1187,7 +1187,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1248,7 +1248,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},
@@ -1309,7 +1309,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]UnlockRuneButton"
 		]
 	},

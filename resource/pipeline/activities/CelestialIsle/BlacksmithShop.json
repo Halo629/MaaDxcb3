@@ -65,7 +65,7 @@
         },
         "post_delay": 3000,
         "next": [
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "[JumpBack]SearchBlacksmithLeave"
         ]
     },
@@ -135,7 +135,7 @@
             "timeout": 2000
         },
         "next": [
-            "HandleRewardDialog"
+            "CloseRewardPopup"
         ]
     },
     "BlacksmithExit": {

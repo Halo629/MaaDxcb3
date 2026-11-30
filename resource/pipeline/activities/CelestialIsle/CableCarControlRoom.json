@@ -77,7 +77,7 @@
             "timeout": 10000
         },
         "next": [
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "CenterScreenExitOption",
             "NoMapMagnet"
         ]

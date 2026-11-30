@@ -63,7 +63,7 @@
 		"next": [
 			"[JumpBack]WildBullValleyCampMazeFarmStart",
 			"[JumpBack]MazeStartOut",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]SceneEnterWildBullValleyCamp",
 			"__ScenePrivateNextTrue"
 		]
@@ -262,7 +262,7 @@
 		"next": [
 			"[JumpBack]CuratorRoomMazeFarmStart",
 			"[JumpBack]MazeStartOut",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]SceneEnterCuratorRoom",
 			"[JumpBack]SceneEnterTreasureHall",
 			"__ScenePrivateNextTrue"

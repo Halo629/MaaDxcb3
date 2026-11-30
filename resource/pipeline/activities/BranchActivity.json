@@ -136,7 +136,7 @@
 			"timeout": 3000
 		},
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"BranchActivityTaskPageEntry": {

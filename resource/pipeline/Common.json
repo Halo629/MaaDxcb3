@@ -51,7 +51,7 @@
 			"timeout": 5000
 		},
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"DisassembleEquipmentDone"
 		]
 	},
@@ -156,7 +156,7 @@
 			"currencyNodeSub": "MortalWillCountSub"
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CurrencyEnoughToPurchase",
 			"PurchaseDone"
 		]
@@ -177,7 +177,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CurrencyEnoughToPurchase",
 			"PurchaseDone"
 		]

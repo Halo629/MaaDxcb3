@@ -71,7 +71,7 @@
 		},
 		"timeout": 10000,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CollectHolyDew",
 			"LeaveButton",
 			"ClickHolySoulStatueAndCollectHolyDew"

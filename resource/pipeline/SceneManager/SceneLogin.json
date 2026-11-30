@@ -519,7 +519,7 @@
 		"action": "Click",
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"WelfareCollect"
 		],
 		"timeout": 5000,
@@ -538,7 +538,7 @@
 		"post_delay": 500,
 		"timeout": 3000,
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"__ScenePrivateNextTrue"
 		],
 		"on_error": [

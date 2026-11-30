@@ -144,7 +144,7 @@
 		},
 		"next": [
 			"[JumpBack]CarriageShopSlideBuyMax",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]UseChest",
 			"BagItemPageClickMonthlyCardOptionalChest",
 			"BagUseMonthlyCardOptionalChestDone"

@@ -207,7 +207,7 @@
 		"timeout": 5000,
 		"next": [
 			"HandleGoblinRewardDialog",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]TreasureHuntGreenChest",
 			"[JumpBack]TreasureHuntBlueChest",
 			"TreasureHuntFullyLoaded",

@@ -6,24 +6,28 @@
 		"rate_limit": 0,
 		"max_hit": 1,
 		"anchor": {
-			"InStewardTaskPageAnchor": "InCarriageShop",
-			"StewardTaskAnchor": "StewardPageHasCarriageshop"
+			"StewardPageGotoTargetTaskAnchor": "StewarPageGotoCarriageshop"
 		},
 		"action": "Custom",
 		"custom_action": "ClearHitCount",
 		"custom_action_param": {
-			"nodes": ["StewardPageSwipeUp", "StewardPageSwipeDown"]
+			"nodes": [
+				"StewardPageFindTargetTask",
+				"StewardPageSwipeDown",
+				"StewardPageSwipeUp"
+			]
 		},
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]StewardPageFindTargetTask",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]CarriageShopCollectReward",
 			"[JumpBack]CarriageShopBuyItem",
 			"[JumpBack]CarriageShopBuyFood",
 			"[JumpBack]CarriageShopBuyEquipment",
 			"[JumpBack]CarriageShopSoulTombPageBuyEntry",
 			"CarriageShopShoppingDone",
-			"StewardTaskDone",
-			"[JumpBack]SceneEnterStewardTask"
+			"StewardPageTargetTaskNotFound",
+			"[JumpBack]SceneEnterSteward"
 		],
 		"focus": {"Node.Recognition.Succeeded": "开始任务:马车商店购买商品"}
 	},
@@ -233,7 +237,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"CarriageShopBuyItemDone"
 		]
 	},

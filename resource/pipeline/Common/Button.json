@@ -72,12 +72,8 @@
 		"template": "button/Return.png",
 		"order_by": "Score",
 		"action": "Click",
-		"pre_delay": 500,
-		"post_wait_freezes": {
-			"time": 500,
-			"target": [158, 514, 413, 400],
-			"timeout": 3000
-		}
+		"pre_delay": 200,
+		"post_delay": 500
 	},
 	"LeaveButton": {
 		"desc": "通用离开按钮",

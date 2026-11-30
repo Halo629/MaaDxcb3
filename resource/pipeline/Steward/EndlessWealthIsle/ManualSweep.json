@@ -134,7 +134,7 @@
 		"all_of": ["CurrentLevelAlreadyUnlocked"],
 		"next": [
 			"[JumpBack]ConfirmButton",
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"EndlessWealthIsleSweepNightmareLevelOnlyStart": {

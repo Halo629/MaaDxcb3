@@ -110,7 +110,7 @@
 		"next": [
 			"[JumpBack]MazeStartOut",
 			"[JumpBack]CelestialIsleGoAhead",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]CelestialIsleBattle",
 			"[JumpBack]BattleEnd",
 			"AdventureEnd"
@@ -162,7 +162,7 @@
 		"action": "Click",
 		"target_offset": [-65, 185, -30, 0],
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"NoMapMagnet"
 		]
 	},

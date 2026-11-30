@@ -52,7 +52,7 @@
 		"recognition": "And",
 		"all_of": ["InSiegeOfTheSanctuaryStoragePage"],
 		"next": [
-			"[JumpBack]HandleRewardDialog"
+			"[JumpBack]CloseRewardPopup"
 		]
 	},
 	"SiegeOfTheSanctuaryStorageExchangeButton1": {
@@ -87,7 +87,7 @@
 		"max_hit": 1,
 		"next": [
 			"SiegeOfTheSanctuaryIdolSummonFoodNotEnough",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]SiegeOfTheSanctuaryIdolSummon",
 			"[JumpBack]SiegeOfTheSanctuaryIdolSelectSpirit",
 			"SiegeOfTheSanctuaryIdolSummonDone",
@@ -663,7 +663,7 @@
 		"rate_limit": 0,
 		"next": [
 			"SiegeOfTheSanctuaryRiskPageQuit",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]SiegeOfTheSanctuaryRiskCollectExploreReward",
 			"[JumpBack]SiegeOfTheSanctuaryRiskExploreAutoFormation",
 			"[JumpBack]SiegeOfTheSanctuaryRiskExploreSelectFormation",

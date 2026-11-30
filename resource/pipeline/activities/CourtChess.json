@@ -39,7 +39,7 @@
 		"all_of": ["InCourtChess"],
 		"next": [
 			"[JumpBack]CourtChessCloseTipBox",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]CourtChessResourceStation",
 			"[JumpBack]CourtChessBlessingPower",
 			"[JumpBack]CourtChessCandyClash",
@@ -196,7 +196,7 @@
 			"[JumpBack]CourtChessCandySelectCandy",
 			"[JumpBack]CourtChessCandyStartMatch",
 			"[JumpBack]CourtChessCandyChallenge",
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"
@@ -271,7 +271,7 @@
 		"expected": "果宝大亨",
 		"roi": [295, 292, 130, 56],
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CourtChessCastleReward",
 			"[JumpBack]CourtChessSuperPermitClick",
 			"[JumpBack]CourtChessNormalPermitClick",

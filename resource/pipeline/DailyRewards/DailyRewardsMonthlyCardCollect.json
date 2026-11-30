@@ -180,7 +180,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"ClearMonthlyCardCollectLimit"
 		]
 	},

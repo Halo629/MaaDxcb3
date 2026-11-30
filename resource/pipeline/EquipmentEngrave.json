@@ -37,7 +37,19 @@
 			"SelectYellowEquipmentAndEngrave",
 			"[JumpBack]SwipeUpInBagEquipmentTab",
 			"[JumpBack]SwipeDownInBagEquipmentTab",
+			"YellowEquipmentNotFound",
 			"[JumpBack]SelectEngraveEquipmentInBag"
+		]
+	},
+	"YellowEquipmentNotFound": {
+		"desc": "没找到黄色装备",
+		"recognition": "And",
+		"all_of": ["InBagEquipmentTab"],
+		"next": [
+			"[JumpBack]EngraveBtn",
+			"EngraveNoEnoughEtchantAndQuit",
+			"[JumpBack]SelectButton",
+			"EngraveDone"
 		]
 	},
 	"EngraveEquipmentAlreadyOrderByQuality": {

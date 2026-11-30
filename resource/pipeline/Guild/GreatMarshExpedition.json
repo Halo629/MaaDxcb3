@@ -25,7 +25,7 @@
 		"anchor": {"BattleFailedAction": "BattleResultFail"},
 		"next": [
 			"GreatMarshExpeditionFinalStage",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"GreatMarshExpeditionBattleFailed",
 			"[JumpBack]BattleStartOut",
 			"[JumpBack]BattleAI",
@@ -278,7 +278,7 @@
 		"next": [
 			"[JumpBack]GreatMarshExpeditionMeditation",
 			"[JumpBack]BlessingCraftStart",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]BattleStartOut",
 			"[JumpBack]BattleAI",
 			"[JumpBack]BattleEnd",

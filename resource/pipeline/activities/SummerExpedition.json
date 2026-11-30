@@ -14,7 +14,7 @@
 		"next": [
 			"SummerExpeditionDone",
 			"[JumpBack]__SummerExpeditionCollect",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]__SummerExpeditionGotoPeriodPage",
 			"SceneBack"
 		]

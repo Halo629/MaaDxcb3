@@ -30,7 +30,7 @@
 		"action": "Swipe",
 		"begin": [450, 850],
 		"end": [450, 350],
-		"duration": 100,
+		"duration": 200,
 		"max_hit": 1,
 		"post_wait_freezes": {
 			"time": 300,

@@ -170,8 +170,9 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog",
-			"[JumpBack]DecomposeConfirmButton"
+			"CloseRewardPopup",
+			"[JumpBack]DecomposeConfirmButton",
+			"DecomposeMonsterSoul"
 		]
 	},
 	"DecomposeConfirmButton": {
@@ -212,7 +213,13 @@
 		"desc": "升级魔魂页面返回",
 		"recognition": "OCR",
 		"expected": "返回",
-		"roi": [91, 1118, 176, 137]
+		"roi": [91, 1118, 176, 137],
+		"action": "Click",
+		"post_wait_freezes": {
+			"time": 500,
+			"target": [295, 260, 143, 514],
+			"timeout": 2000
+		}
 	},
 	"MonsterSoulUpgradePageReturnAndDecompose": {
 		"desc": "升级魔魂页面返回并分解魔魂",
@@ -351,5 +358,24 @@
 		"expected": "等级",
 		"roi": [538, 36, 68, 32],
 		"only_rec": true
+	},
+	"MonsterSoulGradeSAndSS": {
+		"desc": "S或者SS级魔魂",
+		"recognition": "TemplateMatch",
+		"template": [
+			"monster_soul/GradeS.png",
+			"monster_soul/GradeSS.png"
+		],
+		"roi": [292, 369, 49, 45],
+		"pre_delay": 0,
+		"post_delay": 0
+	},
+	"MonsterSoulGrade": {
+		"desc": "魔魂级别识别",
+		"recognition": "OCR",
+		"roi": [295, 370, 50, 40],
+		"only_rec": true,
+		"pre_delay": 0,
+		"post_delay": 0
 	}
 }

@@ -54,7 +54,7 @@
 		"max_hit": 1,
 		"next": [
 			"[JumpBack]MoonlightIslesSwipeRightDown",
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]MidnightMarketBlingBling",
 			"MoonlightIslesLeaveOption",
 			"[JumpBack]MidnightMarket"
@@ -71,7 +71,7 @@
 		"max_hit": 1,
 		"next": [
 			"[JumpBack]MoonlightIslesSwipeLeftDown",
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleEnd",
 			"[JumpBack]BattleButton",
 			"[JumpBack]MoonCircusEnterTheatre",
@@ -95,7 +95,7 @@
 		},
 		"next": [
 			"[JumpBack]MoonlightIslesSwipeRightDown",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]QueerditchStake",
 			"GotoWraithArea",
 			"[JumpBack]QueerditchUseBroomstick",
@@ -172,7 +172,7 @@
 		"recognition": "And",
 		"all_of": ["InGhostHouse"],
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]HandleBattleResult",
 			"[JumpBack]BattleAI",
 			"[JumpBack]GhostHouseOption",
@@ -225,7 +225,7 @@
 		},
 		"timeout": 4000,
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"
@@ -284,7 +284,7 @@
 			"timeout": 6000
 		},
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleEnd",
 			"[JumpBack]BattleButton"
 		],
@@ -317,7 +317,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]QueerditchMatchEnd",
 			"[JumpBack]ClickFirstCanClickOption",
 			"QueerditchStake",

@@ -183,7 +183,7 @@
         "next": [
             "[JumpBack]AcceptTrade",
             "[JumpBack]TradeRewardTake",
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "CenterScreenBackOption"
         ]
     },
@@ -237,7 +237,7 @@
         "next": [
             "SlimyFoodNotEnough",
             "[JumpBack]AcceptTrade",
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "CenterScreenBackOption"
         ]
     },
@@ -312,7 +312,7 @@
         "next": [
             "CorrosiveFluidNotEnough",
             "[JumpBack]AcceptTrade",
-            "HandleRewardDialog",
+            "CloseRewardPopup",
             "CenterScreenBackOption"
         ]
     },

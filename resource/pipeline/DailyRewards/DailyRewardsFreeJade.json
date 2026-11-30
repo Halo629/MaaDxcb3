@@ -30,7 +30,7 @@
 		"post_delay": 0,
 		"rate_limit": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"DailyFreeJadeCollect"
 		]
 	},

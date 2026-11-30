@@ -51,6 +51,43 @@
 		"post_delay": 0,
 		"rate_limit": 0
 	},
+	"RewardPopup": {
+		"desc": "获得物品弹框",
+		"recognition": "OCR",
+		"expected": "获得物品",
+		"only_rec": true,
+		"roi": [290, 350, 125, 50],
+		"pre_delay": 0,
+		"rate_limit": 0,
+		"post_delay": 0
+	},
+	"CloseRewardPopup": {
+		"desc": "关闭获得物品弹框",
+		"recognition": "And",
+		"all_of": ["RewardPopup"],
+		"action": "ClickKey",
+		"key": 111,
+		"pre_delay": 150,
+		"rate_limit": 0,
+		"post_delay": 0,
+		"timeout": 2000,
+		"next": [
+			"RewardPopupClosed"
+		],
+		"on_error": [
+			"CloseRewardPopup",
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"RewardPopupClosed": {
+		"desc": "获得物品弹框已关闭",
+		"recognition": "And",
+		"all_of": ["RewardPopup"],
+		"inverse": true,
+		"pre_delay": 0,
+		"rate_limit": 0,
+		"post_delay": 0
+	},
 	"HandleRewardDialog": {
 		"desc": "关闭获得物品弹框",
 		"recognition": "OCR",
@@ -58,6 +95,7 @@
 		"roi": [290, 350, 125, 50],
 		"pre_delay": 0,
 		"rate_limit": 0,
+		"post_delay": 0,
 		"pre_wait_freezes": {
 			"time": 300,
 			"target": [274, 462, 170, 487],

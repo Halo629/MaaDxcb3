@@ -22,7 +22,7 @@
 		"rate_limit": 0,
 		"next": [
 			"HandleJadeNotEnoughDialog",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]TreasureShopBuyConfirm",
 			"[JumpBack]DailyTreasureShopBuyScroll",
 			"DailyTreasureShopDone"

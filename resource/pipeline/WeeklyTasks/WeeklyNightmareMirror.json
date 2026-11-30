@@ -22,7 +22,7 @@
 			"WeeklyNightmareMirrorDone",
 			"WeeklyNightmareMirrorTicketNotEnough",
 			"[JumpBack]WeeklyNightmareMirrorSkipAnim",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]WeeklyNightmareMirrorExtract",
 			"[JumpBack]SceneEnterNightmareMirror"
 		]

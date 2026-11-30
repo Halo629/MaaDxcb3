@@ -70,7 +70,7 @@
 			"[JumpBack]CelestialIsleGoAhead",
 			"[JumpBack]CelestialIsleBattle",
 			"[JumpBack]BattleEnd",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]ArenaMatchEllipsis",
 			"[JumpBack]ArenaMatchGoblin",
 			"[JumpBack]ArenaMatchTalk",

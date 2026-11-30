@@ -167,7 +167,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -204,7 +204,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -241,7 +241,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -278,7 +278,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -315,7 +315,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -352,7 +352,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -389,7 +389,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -426,7 +426,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -463,7 +463,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -500,7 +500,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -537,7 +537,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -574,7 +574,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -611,7 +611,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -648,7 +648,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -685,7 +685,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -722,7 +722,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -759,7 +759,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -796,7 +796,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -833,7 +833,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [
@@ -870,7 +870,7 @@
 		"rate_limit": 0,
 		"post_delay": 500,
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]HandleBattleResult"
 		],
 		"on_error": [

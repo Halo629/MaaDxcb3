@@ -56,7 +56,7 @@
 		"rate_limit": 0,
 		"action": "Click",
 		"next": [
-			"HandleRewardDialog",
+			"CloseRewardPopup",
 			"[JumpBack]CenterScreenExitOption"
 		]
 	},
@@ -75,7 +75,7 @@
 			"timeout": 2000
 		},
 		"next": [
-			"HandleRewardDialog"
+			"CloseRewardPopup"
 		]
 	},
 	"EntryMine": {
@@ -97,7 +97,7 @@
 			"[JumpBack]CelestialIsleGoAhead",
 			"[JumpBack]CelestialIsleBattle",
 			"[JumpBack]BattleEnd",
-			"[JumpBack]HandleRewardDialog",
+			"[JumpBack]CloseRewardPopup",
 			"AdventureEnd"
 		]
 	},
