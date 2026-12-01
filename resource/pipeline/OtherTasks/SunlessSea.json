@@ -5,37 +5,149 @@
 		"pre_delay": 0,
 		"post_delay": 0,
 		"rate_limit": 0,
+		"timeout": 5000,
 		"next": [
-			"SunlessSeaMapStart",
-			"VoidMirageMapStart",
-			"[JumpBack]SceneEnterSunlessSea"
+			"[JumpBack]SunlessSeaAutoBattleStart",
+			"[JumpBack]SunlessSeaBoss"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
 		]
 	},
-	"SunlessSeaMapStart": {
-		"desc": "无晴之海地图界面",
+	"SunlessSeaBattleHandle": {
+		"desc": "无晴之海战斗处理",
 		"pre_delay": 0,
 		"post_delay": 0,
-		"rate_limit": 0
+		"timeout": 3000,
+		"anchor": {"BattleFailedAction": "SunlessSeaBattleFail"},
+		"next": [
+			"[JumpBack]BattleButton",
+			"BattleStartOut",
+			"HandleBattleResult"
+		],
+		"on_error": [
+			"SunlessSeaBattlePageExit"
+		]
 	},
-	"VoidMirageMapStart": {"desc": "虚空蜃影地图界面"},
+	"SunlessSeaBattleFail": {
+		"desc": "无晴之海战斗失败",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"recognition": "And",
+		"all_of": ["BattleResultFail"],
+		"next": [
+			"TaskFail"
+		],
+		"focus": {"Node.Recognition.Succeeded": "战斗失败"}
+	},
+	"SunlessSeaAutoBattleStart": {
+		"desc": "无晴之海自动战斗开始",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			"SunlessSeaBattle",
+			{
+				"recognition": "Or",
+				"any_of": [
+					{
+						"recognition": "ColorMatch",
+						"method": 40,
+						"lower": [1, 180, 100],
+						"upper": [8, 255, 255],
+						"roi": "SunlessSeaBattle",
+						"count": 50
+					},
+					{
+						"recognition": "ColorMatch",
+						"method": 40,
+						"lower": [175, 180, 180],
+						"upper": [185, 255, 255],
+						"count": 50,
+						"roi": "SunlessSeaBattle"
+					}
+				]
+			}
+		],
+		"box_index": 1,
+		"action": "Click",
+		"target_offset": [13, 15, -23, -27],
+		"timeout": 3000,
+		"next": [
+			"SunlessSeaBattleHandle"
+		],
+		"on_error": [
+			"SunlessSeaBoss",
+			"__ScenePrivateNextTrue"
+		]
+	},
 	"SunlessSeaBattle": {
-		"desc": "无晴之海战斗",
+		"desc": "无晴之海战斗图标识别",
 		"pre_delay": 0,
 		"post_delay": 0,
 		"rate_limit": 0,
 		"recognition": "TemplateMatch",
 		"template": [
 			"SunlessSea/Battle1.png",
-			"SunlessSea/Battle2.png"
+			"SunlessSea/Battle2.png",
+			"SunlessSea/Battle3.png"
+		],
+		"green_mask": true
+	},
+	"SunlessSeaBattleColor": {
+		"desc": "无晴之海战斗图标颜色",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "ColorMatch",
+		"method": 40,
+		"lower": [1, 180, 100],
+		"upper": [8, 255, 255],
+		"count": 50
+	},
+	"SunlessSeaBattleColor2": {
+		"desc": "无晴之海战斗图标颜色",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "ColorMatch",
+		"method": 40,
+		"lower": [175, 180, 180],
+		"upper": [185, 255, 255],
+		"count": 50
+	},
+	"SunlessSeaBoss": {
+		"desc": "无晴之海Boss",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "TemplateMatch",
+		"template": [
+			"SunlessSea/Boss.png"
 		],
 		"green_mask": true,
 		"action": "Click",
-		"target_offset": [17, 18, -35, -32],
-		"post_wait_freezes": {
-			"time": 300,
-			"target": [86, 357, 535, 641],
-			"timeout": 2000
-		}
+		"target_offset": [13, 15, -23, -27],
+		"timeout": 3000,
+		"next": [
+			"SunlessSeaBattleHandle"
+		],
+		"on_error": [
+			"SunlessSeaBoss",
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"SunlessSeaBattlePageExit": {
+		"desc": "无晴之海退出战斗页面",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": ["DialogOption"],
+		"next": [
+			"PressEsc"
+		]
 	},
 	"SunlessSeaMapStartEvent": {
 		"desc": "无晴之海地图开始事件",
@@ -73,9 +185,172 @@
 			"timeout": 2000
 		}
 	},
-	"test": {
-		"recognition": "OCR",
-		"roi": [339, 924, 41, 40],
-		"roi_offset": [17, 18, -35, -32]
-	}
+	"SunlessSeaCompassEvent": {
+		"desc": "无晴之海地图罗盘事件",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": [
+					"SunlessSea/Compass.png"
+				],
+				"green_mask": true,
+				"sub_name": "MapStart"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [100, 180, 100],
+				"upper": [110, 255, 255],
+				"roi": "MapStart",
+				"count": 50
+			}
+		],
+		"box_index": 1,
+		"action": "Click",
+		"target_offset": [13, 15, -23, -27],
+		"post_wait_freezes": {
+			"time": 300,
+			"target": [86, 357, 535, 641],
+			"timeout": 2000
+		}
+	},
+	"OneKeyForm": {
+		"desc": "一键编队",
+		"recognition": "And",
+		"all_of": [
+			"DialogOption",
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [15, 50, 180],
+				"upper": [20, 100, 255],
+				"roi": "DialogOption",
+				"count": 50,
+				"sub_name": "OptionColor"
+			},
+			{
+				"recognition": "OCR",
+				"expected": "一键编队|编队",
+				"roi": "OptionColor",
+				"roi_offset": [-2, -2, 4, 4],
+				"only_rec": true
+			}
+		],
+		"box_index": 2,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"ExploreReportStart": {
+		"desc": "探索报告入口",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": [
+					"SunlessSea/ExploreReport1.png",
+					"SunlessSea/ExploreReport2.png"
+				],
+				"roi": [485, 1158, 235, 121]
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": [
+					"SunlessSea/ExploreReportNotice.png"
+				],
+				"roi": [551, 1176, 36, 24]
+			}
+		],
+		"action": "Click",
+		"target_offset": [13, 15, -23, -27],
+		"post_wait_freezes": {
+			"time": 300,
+			"target": [86, 357, 535, 641],
+			"timeout": 2000
+		},
+		"timeout": 3000,
+		"next": [
+			"OneKeyComplete"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"OneKeyComplete": {
+		"desc": "一键完成",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "TemplateMatch",
+		"template": [
+			"SunlessSea/OneKeyComplete.png"
+		],
+		"roi": [102, 616, 499, 543],
+		"action": "Click",
+		"target_offset": [13, 15, -23, -27],
+		"post_wait_freezes": {
+			"time": 300,
+			"target": [86, 357, 535, 641],
+			"timeout": 2000
+		},
+		"timeout": 3000,
+		"next": [
+			"CloseRewardPopup"
+		]
+	},
+	"RoleNotEnough": {
+		"desc": "角色数量不足",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			"OneKeyForm",
+			{
+				"recognition": "TemplateMatch",
+				"template": [
+					"SunlessSea/AddRole.png"
+				],
+				"roi": "OneKeyForm",
+				"roi_offset": [-232, -203, 470, 136]
+			}
+		]
+	},
+	"EventStartAfterForm": {
+		"desc": "编队后探索事件",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			"OneKeyForm",
+			{
+				"recognition": "OCR",
+				"expected": "立即完成|完成|立即|需要|分钟|小时",
+				"roi": "OneKeyForm",
+				"roi_offset": [-53, 56, 109, 15]
+			}
+		],
+		"box_index": 1,
+		"action": "Click",
+		"post_wait_freezes": {
+			"time": 500,
+			"target": [82, 700, 547, 461],
+			"timeout": 1000
+		}
+	},
+	"SunlessSeaMapStart": {
+		"desc": "无晴之海地图界面",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"VoidMirageMapStart": {"desc": "虚空蜃影地图界面"}
 }

@@ -141,7 +141,10 @@
 		"assets/tasks/OtherTask/SoulTomb.json",
 		// 解锁食谱
 		"assets/tasks/OtherTask/RecipeUnlock.json",
+		// 刷银币
 		"assets/tasks/OtherTask/MazeSilverFarm.json",
+		// 无晴之海
+		"assets/tasks/OtherTask/SunlessSea.json",
 		// preset
 		"assets/tasks/preset/SingleServer.json",
 		"assets/tasks/preset/MultiServer.json"

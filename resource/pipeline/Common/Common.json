@@ -266,7 +266,24 @@
 			"time": 500,
 			"target": [14, 1020, 701, 249],
 			"timeout": 2000
-		}
+		},
+		"timeout": 3000,
+		"next": [
+			"BattleResultClosed"
+		],
+		"on_error": [
+			"HandleBattleResult",
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"BattleResultClosed": {
+		"desc": "战斗结算弹框已关闭",
+		"recognition": "And",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"all_of": ["InBattleResult"],
+		"inverse": true
 	},
 	"HandleDialogue": {
 		"desc": "处理对话框",
@@ -546,7 +563,8 @@
 		"recognition": "TemplateMatch",
 		"template": [
 			"common/DialogOption.png",
-			"common/RightDownDialogOption.png"
+			"common/RightDownDialogOption.png",
+			"common/DialogOptionShort.png"
 		],
 		"roi": [8, 587, 712, 649],
 		"green_mask": true,

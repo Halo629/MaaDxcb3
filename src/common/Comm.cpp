@@ -2612,8 +2612,67 @@ MaaBool findFirstCanClickOption(
     return false;
 }
 
+// 自定义动作：无晴之海自动战斗开始，逐个点击战斗图标并处理战斗
+MaaBool sunlessSeaAutoBattleAct(
+    MaaContext* context,
+    MaaTaskId task_id,
+    const char* node_name,
+    const char* custom_action_name,
+    const char* custom_action_param,
+    MaaRecoId reco_id,
+    const MaaRect* box,
+    void* trans_arg)
+{
+    ScreenCap cap(context);
+
+    // 1. 识别所有战斗图标
+    MaaRect dummy;
+    auto battleBuf = MaaStringBufferCreate();
+    if (!doRecognition(context, cap.img, "SunlessSeaBattle", "{}", &dummy, battleBuf)) {
+        MaaStringBufferDestroy(battleBuf);
+        return true;
+    }
+    std::string battleDetail(MaaStringBufferGet(battleBuf), MaaStringBufferSize(battleBuf));
+    MaaStringBufferDestroy(battleBuf);
+
+    auto j = json::parse(battleDetail).value_or(json::value { });
+    std::vector<MaaRect> boxes;
+    if (j.contains("filtered") && j["filtered"].is_array()) {
+        for (auto& item : j["filtered"].as_array()) {
+            if (item.is_object() && item.contains("box") && item["box"].is_array()) {
+                auto& b = item["box"].as_array();
+                if (b.size() >= 4) {
+                    boxes.push_back({ b[0].as_integer(), b[1].as_integer(), b[2].as_integer(), b[3].as_integer() });
+                }
+            }
+        }
+    }
+
+    // 2. 对每个战斗图标：识别颜色（命中任意一个），命中后点击颜色框中心，执行战斗处理
+    for (auto& b : boxes) {
+        if (MaaTaskerStopping(MaaContextGetTasker(context))) {
+            break;
+        }
+        MaaRect colorBox;
+        std::string override1 = fmt(R"({"SunlessSeaBattleColor":{"roi":[%1,%2,%3,%4]}})", b.x, b.y, b.width, b.height);
+        bool hit = doRecognition(context, cap.img, "SunlessSeaBattleColor", override1.c_str(), &colorBox, nullptr);
+        if (!hit) {
+            std::string override2 = fmt(R"({"SunlessSeaBattleColor2":{"roi":[%1,%2,%3,%4]}})", b.x, b.y, b.width, b.height);
+            hit = doRecognition(context, cap.img, "SunlessSeaBattleColor2", override2.c_str(), &colorBox, nullptr);
+        }
+        if (!hit) {
+            continue;
+        }
+        clickPoint(context, colorBox.x + colorBox.width / 2, colorBox.y + colorBox.height / 2);
+        runTaskSuccess(context, "SunlessSeaBattleHandle");
+    }
+
+    return true;
+}
+
 void registerCustomComm(MaaResource* res, void* user_data)
 {
+    registerCustomAction(res, "SunlessSeaAutoBattle", sunlessSeaAutoBattleAct, user_data);
     registerCustomAction(res, "ClearHitCount", ClearHitCountAct, user_data);
     registerCustomAction(res, "FailTask", FailTaskAct, user_data);
     registerCustomAction(res, "SaveConfig", SaveConfigAct, user_data);

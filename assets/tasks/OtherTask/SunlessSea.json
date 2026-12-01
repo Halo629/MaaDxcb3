@@ -1,0 +1,11 @@
+{
+	"task": [
+		{
+			"name": "SunlessSea",
+			"label": "🌊无晴之海",
+			"description": "需要先手动进入对应海图再点击开始任务。注意：该任务仅仅是战斗辅助，仅会在海图页面自动识别并进行战斗，且战斗失败会停止任务。",
+			"entry": "SunlessSeaStart",
+			"group": ["other_tasks"]
+		}
+	]
+}
