@@ -7,8 +7,7 @@
 		"rate_limit": 0,
 		"timeout": 5000,
 		"next": [
-			"[JumpBack]SunlessSeaAutoBattleStart",
-			"[JumpBack]SunlessSeaBoss"
+			"[JumpBack]SunlessSeaAutoBattleStart"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"
