@@ -67,16 +67,16 @@ struct SoulUpgradeConfig
     int countMode = -1; // 0=最大次数(MaxCount)，1=指定次数(SpecifiedCount)
     int count = 0;      // 指定次数值
 
-    bool soul_yexing = false, soul_jielue = false, soul_shenying = false, soul_wugu = false, soul_baolue = false;
-    bool soul_xiongsha = false, soul_xiedian = false, soul_jiaozhi = false, soul_manhuang = false;
+    bool soul_yexing = false, soul_jielue = false, soul_shenying = false, soul_cannue = false, soul_wugu = false;
+    bool soul_baolue = false, soul_xiongsha = false, soul_xiedian = false, soul_jiaozhi = false, soul_manhuang = false;
     bool soul_xiongshi = false, soul_kuangnu = false, soul_shuangxue = false, soul_bingjing = false;
     bool soul_linye = false, soul_lingdong = false, soul_jihan = false, soul_baopo = false;
     bool soul_chenyuan = false, soul_kuangre = false, soul_tianyun = false, soul_xianzu = false;
 
     bool retention_group1_enabled = false, retention_group2_enabled = false, retention_group3_enabled = false;
 
-    bool g1_interval = false, g1_damage = false, g1_resist = false;
-    double group1_interval = 0.0, group1_damage = 0.0, group1_resist = 0.0;
+    bool g1_interval = false, g1_damage = false;
+    double group1_interval = 0.0, group1_damage = 0.0;
 
     bool g2_interval = false, g2_crit = false;
     double group2_interval = 0.0, group2_crit = 0.0;
@@ -88,21 +88,21 @@ struct SoulUpgradeConfig
 // 全魔魂字典
 const std::set<std::string> allSoulNames = { "巫蛊之魂", "暴虐之魂", "野性之魂", "凶煞之魂", "邪典之魂", "劫掠之魂", "狡智之魂",
                                              "蛮荒之魂", "雄狮之魂", "狂怒之魂", "霜雪之魂", "冰晶之魂", "林野之魂", "林动之魂",
-                                             "极寒之魂", "爆破之魂", "沉渊之魂", "狂热之魂", "天陨之魂", "先祖之魂" };
+                                             "极寒之魂", "爆破之魂", "沉渊之魂", "狂热之魂", "天陨之魂", "先祖之魂","神影之魂","残虐之魂" };
 
 // 魔魂选择：结构体字段 -> 中文名
 const std::vector<std::pair<bool SoulUpgradeConfig::*, const char*>> soulFlags = {
-    { &SoulUpgradeConfig::soul_yexing, "野性之魂" },   { &SoulUpgradeConfig::soul_jielue, "劫掠之魂" },
-    { &SoulUpgradeConfig::soul_shenying, "神影之魂" }, { &SoulUpgradeConfig::soul_wugu, "巫蛊之魂" },
-    { &SoulUpgradeConfig::soul_baolue, "暴虐之魂" },   { &SoulUpgradeConfig::soul_xiongsha, "凶煞之魂" },
-    { &SoulUpgradeConfig::soul_xiedian, "邪典之魂" },  { &SoulUpgradeConfig::soul_jiaozhi, "狡智之魂" },
-    { &SoulUpgradeConfig::soul_manhuang, "蛮荒之魂" }, { &SoulUpgradeConfig::soul_xiongshi, "雄狮之魂" },
-    { &SoulUpgradeConfig::soul_kuangnu, "狂怒之魂" },  { &SoulUpgradeConfig::soul_shuangxue, "霜雪之魂" },
-    { &SoulUpgradeConfig::soul_bingjing, "冰晶之魂" }, { &SoulUpgradeConfig::soul_linye, "林野之魂" },
-    { &SoulUpgradeConfig::soul_lingdong, "林动之魂" }, { &SoulUpgradeConfig::soul_jihan, "极寒之魂" },
-    { &SoulUpgradeConfig::soul_baopo, "爆破之魂" },    { &SoulUpgradeConfig::soul_chenyuan, "沉渊之魂" },
-    { &SoulUpgradeConfig::soul_kuangre, "狂热之魂" },  { &SoulUpgradeConfig::soul_tianyun, "天陨之魂" },
-    { &SoulUpgradeConfig::soul_xianzu, "先祖之魂" },
+    { &SoulUpgradeConfig::soul_yexing, "野性之魂" },    { &SoulUpgradeConfig::soul_jielue, "劫掠之魂" },
+    { &SoulUpgradeConfig::soul_shenying, "神影之魂" },  { &SoulUpgradeConfig::soul_cannue, "残虐之魂" },
+    { &SoulUpgradeConfig::soul_wugu, "巫蛊之魂" },      { &SoulUpgradeConfig::soul_baolue, "暴虐之魂" },
+    { &SoulUpgradeConfig::soul_xiongsha, "凶煞之魂" },  { &SoulUpgradeConfig::soul_xiedian, "邪典之魂" },
+    { &SoulUpgradeConfig::soul_jiaozhi, "狡智之魂" },   { &SoulUpgradeConfig::soul_manhuang, "蛮荒之魂" },
+    { &SoulUpgradeConfig::soul_xiongshi, "雄狮之魂" },  { &SoulUpgradeConfig::soul_kuangnu, "狂怒之魂" },
+    { &SoulUpgradeConfig::soul_shuangxue, "霜雪之魂" }, { &SoulUpgradeConfig::soul_bingjing, "冰晶之魂" },
+    { &SoulUpgradeConfig::soul_linye, "林野之魂" },     { &SoulUpgradeConfig::soul_lingdong, "林动之魂" },
+    { &SoulUpgradeConfig::soul_jihan, "极寒之魂" },     { &SoulUpgradeConfig::soul_baopo, "爆破之魂" },
+    { &SoulUpgradeConfig::soul_chenyuan, "沉渊之魂" },  { &SoulUpgradeConfig::soul_kuangre, "狂热之魂" },
+    { &SoulUpgradeConfig::soul_tianyun, "天陨之魂" },   { &SoulUpgradeConfig::soul_xianzu, "先祖之魂" },
 };
 
 #endif

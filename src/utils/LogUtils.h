@@ -22,7 +22,7 @@ public:
 
     // 带级别日志（新代码建议用这些）。show=false 表示只写文件、不展示到界面。
     static void debug(const std::string& message, bool show = false);
-    static void info(const std::string& message, bool show = true);
+    static void info(const std::string& message, bool show = true, const std::string& color = "");
     static void warn(const std::string& message, bool show = true);
     static void error(const std::string& message, bool show = true);
 };

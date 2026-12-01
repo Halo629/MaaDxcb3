@@ -191,7 +191,10 @@
 	"TaskIcon": {
 		"desc": "识别任务图标，用来确定任务区域",
 		"recognition": "TemplateMatch",
-		"template": "common/TaskIcon.png",
+		"template": [
+			"common/TaskIcon.png",
+			"common/MainTaskIcon.png"
+		],
 		"roi": [4, 133, 376, 473],
 		"green_mask": true,
 		"threshold": 0.8,

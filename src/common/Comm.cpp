@@ -1752,6 +1752,7 @@ void parseUserConfig(const json::value& attach)
     g_user_soul.soul_yexing = attach.get("soul_yexing", json::value(false)).as_boolean();
     g_user_soul.soul_jielue = attach.get("soul_jielue", json::value(false)).as_boolean();
     g_user_soul.soul_shenying = attach.get("soul_shenying", json::value(false)).as_boolean();
+    g_user_soul.soul_cannue = attach.get("soul_cannue", json::value(false)).as_boolean();
     g_user_soul.soul_wugu = attach.get("soul_wugu", json::value(false)).as_boolean();
     g_user_soul.soul_baolue = attach.get("soul_baolue", json::value(false)).as_boolean();
     g_user_soul.soul_xiongsha = attach.get("soul_xiongsha", json::value(false)).as_boolean();
@@ -1777,10 +1778,8 @@ void parseUserConfig(const json::value& attach)
 
     g_user_soul.g1_interval = attach.get("g1_interval", json::value(false)).as_boolean();
     g_user_soul.g1_damage = attach.get("g1_damage", json::value(false)).as_boolean();
-    g_user_soul.g1_resist = attach.get("g1_resist", json::value(false)).as_boolean();
     g_user_soul.group1_interval = parseDouble(attach.get("group1_interval", json::value("0")).as_string(), 0.0);
     g_user_soul.group1_damage = parseDouble(attach.get("group1_damage", json::value("0")).as_string(), 0.0);
-    g_user_soul.group1_resist = parseDouble(attach.get("group1_resist", json::value("0")).as_string(), 0.0);
 
     g_user_soul.g2_interval = attach.get("g2_interval", json::value(false)).as_boolean();
     g_user_soul.g2_crit = attach.get("g2_crit", json::value(false)).as_boolean();

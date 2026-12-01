@@ -8,7 +8,7 @@
 		"rate_limit": 0,
 		"next": [
 			"SilverItemSoldOut",
-			"CloseRewardPopup",
+			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]CarriageShopBatchPurchasePaySilverCoins",
 			"[JumpBack]CarriageShopBatchPurchaseTipBoxHandle",
 			"[JumpBack]CarriageShopBuySilverItem"
@@ -19,13 +19,8 @@
 		"recognition": "And",
 		"all_of": ["CarriageShopSilverItemFound"],
 		"action": "Click",
-		"post_wait_freezes": {
-			"time": 500,
-			"target": [61, 402, 604, 701],
-			"timeout": 2000
-		},
 		"pre_delay": 0,
-		"post_delay": 0,
+		"post_delay": 200,
 		"rate_limit": 0
 	},
 	"CarriageShopSilverItemFound": {

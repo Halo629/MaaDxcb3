@@ -230,7 +230,6 @@
 			"ShadowMirrorFetchMirrorCountCheck",
 			"[JumpBack]ShadowMirrorMinosCastleMazeExploreEntry",
 			"[JumpBack]MazeStartOut",
-			"[JumpBack]ShadowMirrorMinosCastleMazeEntry",
 			"[JumpBack]ShadowMirrorClickMinosCastle",
 			"[JumpBack]ShadowMirrorSwipeLeft"
 		],
@@ -267,28 +266,38 @@
 	"ShadowMirrorClickMinosCastle": {
 		"desc": "点击米诺的城堡",
 		"max_hit": 5,
-		"recognition": "And",
-		"all_of": [
-			"MazeCompleteStatus",
+		"recognition": "Or",
+		"any_of": [
 			{
-				"recognition": "ColorMatch",
-				"method": 40,
-				"lower": [20, 30, 80],
-				"upper": [30, 50, 255],
-				"roi": "MazeCompleteStatus",
-				"roi_offset": [29, 0, 80, 0],
-				"count": 30,
-				"sub_name": "CompleteMazeNameColor"
+				"recognition": "And",
+				"all_of": [
+					"MazeCompleteStatus",
+					{
+						"recognition": "ColorMatch",
+						"method": 40,
+						"lower": [20, 30, 80],
+						"upper": [30, 50, 255],
+						"roi": "MazeCompleteStatus",
+						"roi_offset": [29, 0, 80, 0],
+						"count": 30,
+						"sub_name": "CompleteMazeNameColor"
+					},
+					{
+						"recognition": "OCR",
+						"expected": "米诺的城堡|城堡",
+						"roi": "CompleteMazeNameColor",
+						"roi_offset": [-2, -2, 4, 4],
+						"only_rec": true
+					}
+				],
+				"box_index": 2
 			},
 			{
 				"recognition": "OCR",
 				"expected": "米诺的城堡|城堡",
-				"roi": "CompleteMazeNameColor",
-				"roi_offset": [-2, -2, 4, 4],
-				"only_rec": true
+				"roi": [277, 322, 443, 789]
 			}
 		],
-		"box_index": 2,
 		"action": "Custom",
 		"custom_action": "AdjustPositionAndClick",
 		"custom_action_param": {
@@ -301,13 +310,20 @@
 		},
 		"pre_delay": 0,
 		"post_delay": 0,
-		"rate_limit": 0
+		"rate_limit": 0,
+		"timeout": 5000,
+		"next": [
+			"ShadowMirrorMinosCastleMazeEntry"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
 	},
 	"ShadowMirrorMinosCastleMazeEntry": {
 		"desc": "进入米诺的城堡迷宫",
 		"recognition": "TemplateMatch",
 		"template": "activities/ShadowMirror/MinosIronKeep.png",
-		"roi": [244, 716, 231, 211],
+		"roi": [54, 677, 591, 358],
 		"action": "Click",
 		"post_wait_freezes": {
 			"time": 500,

@@ -128,9 +128,9 @@ void LogUtils::debug(const std::string& message, bool show)
     write(LogLevel::Debug, message, "", show);
 }
 
-void LogUtils::info(const std::string& message, bool show)
+void LogUtils::info(const std::string& message, bool show, const std::string& color)
 {
-    write(LogLevel::Info, message, "", show);
+    write(LogLevel::Info, message, color, show);
 }
 
 void LogUtils::warn(const std::string& message, bool show)

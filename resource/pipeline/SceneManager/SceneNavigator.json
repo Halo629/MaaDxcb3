@@ -14,16 +14,16 @@
 			"[JumpBack]SignIn",
 			"[JumpBack]WelfareCollect",
 			"[JumpBack]SceneBack",
-			"InMainPage",
 			"[JumpBack]CloseRewardPopup",
+			"[JumpBack]__ScenePrivatePressEscUntilExitGame",
+			"InMainPage",
 			"[JumpBack]HandleMonthlyCardDialog",
 			"[JumpBack]__ScenePrivateCurrentEventExit",
 			"[JumpBack]LeaveButton",
 			"[JumpBack]__ScenePrivateReturnSecretRealm",
 			"[JumpBack]__ScenePrivateReturnRisk",
 			"[JumpBack]LoginPageClickStartGameButton",
-			"[JumpBack]LoginPageEventsHandle",
-			"[JumpBack]__ScenePrivatePressEscUntilExitGame"
+			"[JumpBack]LoginPageEventsHandle"
 		],
 		"on_error": [
 			"PressEsc"

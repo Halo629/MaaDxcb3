@@ -5,32 +5,35 @@ static const MaaRect scanGridRoi = { 45, 140, 630, 825 };
 static constexpr int gridCellWidth = 157;  // 630/4
 static constexpr int gridCellHeight = 206; // 825/4
 
-// 魔魂词条分组
-static const std::map<std::string, std::set<std::string>> soulAvailableAffixes = {
+// 魔魂词条分组（词条 → 出现等级）
+static const std::map<std::string, std::map<std::string, int>> soulAvailableAffixes = {
     // 组A: 间隔(Lv4) + 暴击(Lv6) — 14个
-    { "巫蛊之魂", { "间隔", "暴击" } },
-    { "暴虐之魂", { "间隔", "暴击" } },
-    { "凶煞之魂", { "间隔", "暴击" } },
-    { "邪典之魂", { "间隔", "暴击" } },
-    { "劫掠之魂", { "间隔", "暴击" } },
-    { "狡智之魂", { "间隔", "暴击" } },
-    { "雄狮之魂", { "间隔", "暴击" } },
-    { "狂怒之魂", { "间隔", "暴击" } },
-    { "霜雪之魂", { "间隔", "暴击" } },
-    { "林动之魂", { "间隔", "暴击" } },
-    { "极寒之魂", { "间隔", "暴击" } },
-    { "沉渊之魂", { "间隔", "暴击" } },
-    { "狂热之魂", { "间隔", "暴击" } },
-    { "天陨之魂", { "间隔", "暴击" } },
+    { "巫蛊之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "暴虐之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "凶煞之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "邪典之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "劫掠之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "狡智之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "雄狮之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "狂怒之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "霜雪之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "林动之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "极寒之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "沉渊之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "狂热之魂", { { "间隔", 4 }, { "暴击", 6 } } },
+    { "天陨之魂", { { "间隔", 4 }, { "暴击", 6 } } },
     // 组B: 间隔(Lv4) + 承伤(Lv8) — 3个
-    { "野性之魂", { "间隔", "承伤" } },
-    { "蛮荒之魂", { "间隔", "承伤" } },
-    { "冰晶之魂", { "间隔", "承伤" } },
-    { "神影之魂", { "间隔", "承伤" } },
+    { "野性之魂", { { "间隔", 4 }, { "承伤", 8 } } },
+    { "蛮荒之魂", { { "间隔", 4 }, { "承伤", 8 } } },
+    { "冰晶之魂", { { "间隔", 4 }, { "承伤", 8 } } },
     // 组C: 间隔(Lv4) + 治疗效果(Lv8) — 3个
-    { "林野之魂", { "间隔", "治疗效果" } },
-    { "爆破之魂", { "间隔", "治疗效果" } },
-    { "先祖之魂", { "间隔", "治疗效果" } },
+    { "林野之魂", { { "间隔", 4 }, { "治疗效果", 8 } } },
+    { "爆破之魂", { { "间隔", 4 }, { "治疗效果", 8 } } },
+    { "先祖之魂", { { "间隔", 4 }, { "治疗效果", 8 } } },
+    // 组D: 间隔(Lv3) + 承伤(Lv4) — 神影
+    { "神影之魂", { { "间隔", 3 }, { "承伤", 4 } } },
+    // 组E: 间隔(Lv6) + 暴击(Lv8) — 残虐
+    { "残虐之魂", { { "间隔", 6 }, { "暴击", 8 } } },
 };
 
 // 可升级魔魂信息
@@ -46,7 +49,6 @@ struct AffixCheckConfig
 {
     std::string ocrKeyword; // OCR 识别关键词（如 "行动间隔"）
     bool readMinusSign;     // 读减号(true)还是加号(false)
-    int requiredLevel;      // 出现该词条需要的等级
 };
 
 struct ConditionRule
@@ -54,7 +56,7 @@ struct ConditionRule
     AffixCheckConfig check;
     double threshold;
     std::string displayName; // UI 名称（如 "间隔"），用于匹配魔魂类型
-    bool hasPercent = false; // 配置中是否带 %，e.g. 间隔>=3.0% → true, 抗性>=3.0 → false
+    bool hasPercent = false; // 配置中是否带 %，e.g. 间隔>=3.0% → true, 承伤>=3.0 → false
 };
 
 static int g_maxUpgradeCount = 0;
@@ -64,7 +66,7 @@ static int g_keepCount = 0;
 static int g_decomposeCount = 0;
 static int g_curRound = 1;
 static std::set<std::string> g_targetSoulNames;
-using ConditionGroup = std::map<int, ConditionRule>; // key=检查等级, value=条件规则
+using ConditionGroup = std::map<std::string, ConditionRule>; // key=词条名（如 "间隔"）
 static std::vector<ConditionGroup> g_conditionGroups;
 
 // 词条 OCR 区域
@@ -340,19 +342,16 @@ static double readAffixValue(MaaContext* context, const char* keyword, bool find
 static AffixCheckConfig getAffixCheckConfig(const std::string& name)
 {
     if (name == "间隔") {
-        return { "行动间隔", true, 4 };
+        return { "行动间隔", true };
     }
     if (name == "暴击") {
-        return { "暴击率", false, 6 };
+        return { "暴击率", false };
     }
     if (name == "承伤") {
-        return { "承受伤害", true, 8 };
-    }
-    if (name == "抗性") {
-        return { "抗性", false, 8 };
+        return { "承受伤害", true };
     }
     if (name == "治疗效果") {
-        return { "治疗效果", false, 8 };
+        return { "治疗效果", false };
     }
     return { };
 }
@@ -367,8 +366,8 @@ static const ConditionGroup* findMatchingConditionGroup(const std::string& soulN
     const auto& availableAffixes = affixIt->second;
     for (const auto& group : g_conditionGroups) {
         bool allSupported = true;
-        for (const auto& [level, rule] : group) {
-            if (!rule.displayName.empty() && !availableAffixes.count(rule.displayName)) {
+        for (const auto& [affix, rule] : group) {
+            if (!availableAffixes.count(affix)) {
                 allSupported = false;
                 break;
             }
@@ -400,7 +399,7 @@ static void getConditionGroups(std::vector<ConditionGroup>& conditionGroups)
         }
         auto cfg = getAffixCheckConfig(affix);
         if (!cfg.ocrKeyword.empty()) {
-            group[cfg.requiredLevel] = { cfg, threshold, affix, hasPercent };
+            group[affix] = { cfg, threshold, affix, hasPercent };
         }
     };
 
@@ -408,7 +407,6 @@ static void getConditionGroups(std::vector<ConditionGroup>& conditionGroups)
     if (g_user_soul.retention_group1_enabled) {
         addCondition(g1, g_user_soul.g1_interval, "间隔", g_user_soul.group1_interval);
         addCondition(g1, g_user_soul.g1_damage, "承伤", g_user_soul.group1_damage);
-        addCondition(g1, g_user_soul.g1_resist, "抗性", g_user_soul.group1_resist, false);
     }
     if (!g1.empty()) {
         conditionGroups.push_back(g1);
@@ -586,7 +584,17 @@ MaaBool upgradeMonsterSoul(
     std::string failLog;
     std::vector<std::string> finalAttrLines;
     int finalLevel = 0;
-    for (const auto& [level, rule] : *matchedGroup) {
+    const auto& soulAffixLevels = soulAvailableAffixes.at(soulName);
+    // 升级只能往上，必须按等级升序处理（map 按词条名字典序遍历，顺序不对）
+    std::vector<std::pair<int, std::string>> sortedAffixes;
+    for (const auto& [affix, rule] : *matchedGroup) {
+        sortedAffixes.push_back({ soulAffixLevels.at(affix), affix });
+    }
+    std::sort(sortedAffixes.begin(), sortedAffixes.end(),
+              [](const auto& a, const auto& b) { return a.first < b.first; });
+
+    for (const auto& [level, affix] : sortedAffixes) {
+        const auto& rule = matchedGroup->at(affix);
         bool res = upgradeToTargetLevel(context, level);
         if (!res) {
             return false;
@@ -598,10 +606,18 @@ MaaBool upgradeMonsterSoul(
         std::vector<std::string> attrLines;
         std::vector<std::string> rawLines = split(rawText, '\n');
         for (const auto& line : rawLines) {
-            if (line.find("：") != std::string::npos) {
+            std::string t = trim(line);
+            if (t.find("：") != std::string::npos) {
                 continue;
             }
-            attrLines.push_back(fmt("  %1", trim(line)));
+            // 过滤未解锁等级的占位符（如 lv5:??? 或 lv5）
+            if (t.find('?') != std::string::npos || t.find("？") != std::string::npos) {
+                continue;
+            }
+            if (t.size() >= 2 && (t[0] == 'l' || t[0] == 'L') && (t[1] == 'v' || t[1] == 'V')) {
+                continue;
+            }
+            attrLines.push_back(fmt("  %1", t));
         }
         finalAttrLines = attrLines;
 
@@ -639,7 +655,8 @@ MaaBool upgradeMonsterSoul(
         MaaContextRunTask(context, "LockMonsterSoul", "{}");
         LogUtils::info(
             fmt("【魔魂为%1级，无条件保留】\n魔魂名称:%2\n魔魂等级:%3\n词条属性:\n%4",
-                soulGrade, soulName, finalLevel, join(finalAttrLines, "\n")));
+                soulGrade, soulName, finalLevel, join(finalAttrLines, "\n")),
+            true, "#22c55e");
     }
     else if (!allConditionsPassed) {
         ++g_decomposeCount;
@@ -657,12 +674,14 @@ MaaBool upgradeMonsterSoul(
         MaaContextRunTask(context, "LockMonsterSoul", "{}");
         if (soulGrade.empty()) {
             LogUtils::info(
-                fmt("【魔魂满足条件，已锁定】\n魔魂名称:%1\n魔魂等级:%2\n词条属性:\n%3", soulName, finalLevel, join(finalAttrLines, "\n")));
+                fmt("【魔魂满足条件，已锁定】\n魔魂名称:%1\n魔魂等级:%2\n词条属性:\n%3", soulName, finalLevel, join(finalAttrLines, "\n")),
+                true, "#22c55e");
         }
         else {
             LogUtils::info(
                 fmt("【魔魂满足条件，已锁定】\n魔魂名称:%1\n魔魂等级:%2\n魔魂级别:%3\n词条属性:\n%4",
-                    soulName, finalLevel, soulGrade, join(finalAttrLines, "\n")));
+                    soulName, finalLevel, soulGrade, join(finalAttrLines, "\n")),
+                true, "#22c55e");
         }
     }
     return true;

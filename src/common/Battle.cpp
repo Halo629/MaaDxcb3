@@ -295,6 +295,7 @@ MaaBool battleAI(
             if (MaaTaskerStopping(MaaContextGetTasker(context))) {
                 return true;
             }
+            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
             if (isBattleEnd(context)) {
                 return true;
             }
