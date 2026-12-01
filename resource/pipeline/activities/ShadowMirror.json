@@ -319,17 +319,42 @@
 			"__ScenePrivateNextTrue"
 		]
 	},
-	"ShadowMirrorMinosCastleMazeEntry": {
-		"desc": "进入米诺的城堡迷宫",
+	"ShadowMirrorMinosCastleEntryOption": {
+		"desc": "进入米诺的城堡选项",
 		"recognition": "TemplateMatch",
 		"template": "activities/ShadowMirror/MinosIronKeep.png",
 		"roi": [54, 677, 591, 358],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"ShadowMirrorMinosCastleMazeEntry": {
+		"desc": "进入米诺的城堡迷宫",
+		"recognition": "And",
+		"all_of": ["ShadowMirrorMinosCastleEntryOption"],
 		"action": "Click",
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [167, 514, 354, 490],
 			"timeout": 2000
 		},
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"timeout": 5000,
+		"next": [
+			"ShadowMirrorMinosCastleMazeEntried"
+		],
+		"on_error": [
+			"ShadowMirrorMinosCastleMazeEntry",
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"ShadowMirrorMinosCastleMazeEntried": {
+		"desc": "等待进入米诺的城堡点击完成",
+		"recognition": "And",
+		"all_of": ["ShadowMirrorMinosCastleEntryOption"],
+		"inverse": true,
 		"pre_delay": 0,
 		"post_delay": 0,
 		"rate_limit": 0

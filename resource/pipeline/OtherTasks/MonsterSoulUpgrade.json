@@ -262,6 +262,7 @@
 			"timeout": 2000
 		},
 		"next": [
+			"MonsterSoulUpgradeFoodSelected",
 			"MonsterSoulUpgradeButton"
 		]
 	},
@@ -282,6 +283,16 @@
 		"recognition": "TemplateMatch",
 		"template": "monster_soul/warped_soul.png",
 		"roi": [65, 620, 577, 339]
+	},
+	"MonsterSoulUpgradeFoodSelected": {
+		"desc": "升级魔魂扭动之魂不足",
+		"recognition": "TemplateMatch",
+		"template": "monster_soul/UpgradeFoodSelected.png",
+		"green_mask": true,
+		"roi": [226, 608, 438, 75],
+		"next": [
+			"TaskFail"
+		]
 	},
 	"CurPageGridOcr": {"desc": "当前页面4*4格子ocr识别", "recognition": "OCR"},
 	"CurPageHasCanUpgradeMonsterSoulCheck": {

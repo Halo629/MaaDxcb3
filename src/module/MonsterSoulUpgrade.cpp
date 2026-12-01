@@ -507,6 +507,7 @@ static bool upgradeToTargetLevel(MaaContext* context, int targetLevel)
         LogUtils::error("升级魔魂失败，扭动之魂不足");
         return false;
     }
+    
     int currentLevel = getSoulLevel(context, "UpgradeMonsterSoulUpgradePageSoulLevel");
     if (currentLevel >= targetLevel) {
         return true;
@@ -610,11 +611,11 @@ MaaBool upgradeMonsterSoul(
             if (t.find("：") != std::string::npos) {
                 continue;
             }
-            // 过滤未解锁等级的占位符（如 lv5:??? 或 lv5）
+            // 过滤未解锁等级的占位符（如 lv5:??? 或 1v5，OCR 可能把 l 识别成 1）
             if (t.find('?') != std::string::npos || t.find("？") != std::string::npos) {
                 continue;
             }
-            if (t.size() >= 2 && (t[0] == 'l' || t[0] == 'L') && (t[1] == 'v' || t[1] == 'V')) {
+            if (t.size() >= 2 && (t[0] == 'l' || t[0] == 'L' || t[0] == '1') && (t[1] == 'v' || t[1] == 'V')) {
                 continue;
             }
             attrLines.push_back(fmt("  %1", t));

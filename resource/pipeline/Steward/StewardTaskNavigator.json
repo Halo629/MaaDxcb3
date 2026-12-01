@@ -314,11 +314,6 @@
 			"__ScenePrivateNextTrue"
 		]
 	},
-	"test": {
-		"recognition": "OCR",
-		"roi": [121, 405, 209, 27],
-		"roi_offset": [46, -18, 334, 42]
-	},
 	"StewarPageGotoWildSoulSearch": {
 		"desc": "识别黄色的荒魂搜索",
 		"recognition": "And",

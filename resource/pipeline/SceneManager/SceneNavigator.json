@@ -902,6 +902,53 @@
 			"[JumpBack]SceneEnterGamePlay"
 		]
 	},
+	"SceneEnterSunlessSea": {
+		"desc": "从任意界面回到无晴之海界面",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"next": [
+			"InSunlessSea",
+			"[JumpBack]SunlessSeaEntry",
+			"[JumpBack]SceneEnterGamePlayPermanent"
+		]
+	},
+	"InSunlessSea": {
+		"desc": "判断是否在无晴之海页面",
+		"recognition": "Or",
+		"any_of": [
+			{
+				"recognition": "OCR",
+				"expected": "无晴之海|无晴",
+				"roi": [145, 1098, 114, 32],
+				"only_rec": true
+			},
+			{
+				"recognition": "OCR",
+				"expected": "虚空蜃影|虚空",
+				"roi": [459, 1096, 116, 34],
+				"only_rec": true
+			}
+		],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"SunlessSeaEntry": {
+		"desc": "在常驻页面查找无晴之海",
+		"recognition": "TemplateMatch",
+		"template": "SunlessSea/SunlessSeaIcon.png",
+		"roi": [231, 68, 489, 984],
+		"action": "Click",
+		"post_wait_freezes": {
+			"time": 500,
+			"target": [231, 68, 489, 984],
+			"timeout": 5000
+		},
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
 	"_SceneEnterGamePlayPermanentPage": {
 		"desc": "点击更多玩法中的常驻进入",
 		"recognition": "And",

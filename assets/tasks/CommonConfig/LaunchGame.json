@@ -786,6 +786,18 @@
 				}
 			}
 		},
+		"MonsterSoulAttrQuickCheck": {
+			"type": "switch",
+			"label": "魔魂属性速查",
+			"description":"间隔 + 暴击：巫蛊之魂、暴虐之魂、凶煞之魂、邪典之魂、劫掠之魂、狡智之魂、雄狮之魂、狂怒之魂、霜雪之魂、林动之魂、极寒之魂、沉渊之魂、狂热之魂、天陨之魂、残虐之魂\n间隔 + 承伤：野性之魂、蛮荒之魂、冰晶之魂、神影之魂\n间隔 + 治疗效果：林野之魂、爆破之魂、先祖之魂",
+			"default_case": "No",
+			"cases": [
+				{
+					"name": "Yes"
+				},
+				{"name": "No"}
+			]
+		},
 		"BattleConfig": {
 			"type": "switch",
 			"label": "战斗配置",
@@ -813,6 +825,7 @@
 				{
 					"name": "Yes",
 					"option": [
+						"MonsterSoulAttrQuickCheck",
 						"UpgradeCountMode",
 						"UpgradeSouls",
 						"RetentionGroup1",

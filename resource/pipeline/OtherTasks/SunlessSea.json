@@ -1,0 +1,81 @@
+{
+	"SunlessSeaStart": {
+		"desc": "无晴之海",
+		"max_hit": 1,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"next": [
+			"SunlessSeaMapStart",
+			"VoidMirageMapStart",
+			"[JumpBack]SceneEnterSunlessSea"
+		]
+	},
+	"SunlessSeaMapStart": {
+		"desc": "无晴之海地图界面",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"VoidMirageMapStart": {"desc": "虚空蜃影地图界面"},
+	"SunlessSeaBattle": {
+		"desc": "无晴之海战斗",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "TemplateMatch",
+		"template": [
+			"SunlessSea/Battle1.png",
+			"SunlessSea/Battle2.png"
+		],
+		"green_mask": true,
+		"action": "Click",
+		"target_offset": [17, 18, -35, -32],
+		"post_wait_freezes": {
+			"time": 300,
+			"target": [86, 357, 535, 641],
+			"timeout": 2000
+		}
+	},
+	"SunlessSeaMapStartEvent": {
+		"desc": "无晴之海地图开始事件",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "TemplateMatch",
+				"template": [
+					"SunlessSea/MapStart1.png",
+					"SunlessSea/MapStart2.png",
+					"SunlessSea/MapStart3.png",
+					"SunlessSea/MapStart4.png"
+				],
+				"green_mask": true,
+				"sub_name": "MapStart"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [50, 180, 100],
+				"upper": [55, 255, 255],
+				"roi": "MapStart",
+				"count": 50
+			}
+		],
+		"box_index": 1,
+		"action": "Click",
+		"target_offset": [13, 15, -23, -27],
+		"post_wait_freezes": {
+			"time": 300,
+			"target": [86, 357, 535, 641],
+			"timeout": 2000
+		}
+	},
+	"test": {
+		"recognition": "OCR",
+		"roi": [339, 924, 41, 40],
+		"roi_offset": [17, 18, -35, -32]
+	}
+}
