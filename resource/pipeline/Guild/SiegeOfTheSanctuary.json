@@ -86,6 +86,7 @@
 		"rate_limit": 0,
 		"max_hit": 1,
 		"next": [
+			"SiegeOfTheSanctuaryIdolNotBuild",
 			"SiegeOfTheSanctuaryIdolSummonFoodNotEnough",
 			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]SiegeOfTheSanctuaryIdolSummon",
@@ -302,6 +303,7 @@
 		"rate_limit": 0,
 		"max_hit": 1,
 		"next": [
+			"SiegeOfTheSanctuaryMarketNotBuild",
 			"SiegeOfTheSanctuaryMarketBuyItemsStart",
 			"[JumpBack]SiegeOfTheSanctuaryMarketEntry"
 		]
@@ -832,9 +834,10 @@
 	},
 	"SiegeOfTheSanctuaryMarketEntry": {
 		"desc": "庇护所之围进入市场页面",
-		"recognition": "OCR",
-		"expected": "市场",
-		"roi": [487, 926, 116, 103],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"recognition": "And",
+		"all_of": ["SiegeOfTheSanctuaryMarket"],
 		"action": "Click",
 		"target_offset": [0, -60, 0, 0],
 		"post_wait_freezes": {
@@ -843,11 +846,33 @@
 			"timeout": 2000
 		}
 	},
+	"SiegeOfTheSanctuaryMarket": {
+		"desc": "庇护所之围市场",
+		"recognition": "OCR",
+		"expected": "市场",
+		"roi": [487, 926, 116, 103],
+		"pre_delay": 0,
+		"post_delay": 0
+	},
+	"SiegeOfTheSanctuaryMarketNotBuild": {
+		"desc": "庇护所之围市场未建造",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"recognition": "And",
+		"all_of": [
+			"SiegeOfTheSanctuaryMarket",
+			{
+				"recognition": "OCR",
+				"expected": "未建造|建造|未",
+				"roi": [480, 940, 240, 79]
+			}
+		]
+	},
 	"SiegeOfTheSanctuaryGateEntry": {
 		"desc": "庇护所之围进入大门页面",
 		"recognition": "OCR",
 		"expected": "大门",
-		"roi": [273, 1040, 184, 129],
+		"roi": [233, 1030, 250, 234],
 		"action": "Click",
 		"post_wait_freezes": {
 			"time": 500,
@@ -861,11 +886,20 @@
 		"expected": "大门",
 		"roi": [63, 461, 171, 64]
 	},
-	"SiegeOfTheSanctuaryIdolEntry": {
-		"desc": "庇护所之围进入神像页面",
+	"SiegeOfTheSanctuaryIdol": {
+		"desc": "庇护所之围神像",
 		"recognition": "OCR",
 		"expected": "神像",
 		"roi": [85, 756, 171, 102],
+		"pre_delay": 0,
+		"post_delay": 0
+	},
+	"SiegeOfTheSanctuaryIdolEntry": {
+		"desc": "庇护所之围进入神像页面",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"recognition": "And",
+		"all_of": ["SiegeOfTheSanctuaryIdol"],
 		"target_offset": [0, -60, 0, 0],
 		"action": "Click",
 		"post_wait_freezes": {
@@ -873,6 +907,20 @@
 			"target": [125, 242, 456, 851],
 			"timeout": 2000
 		}
+	},
+	"SiegeOfTheSanctuaryIdolNotBuild": {
+		"desc": "庇护所之围神像未建造",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"recognition": "And",
+		"all_of": [
+			"SiegeOfTheSanctuaryIdol",
+			{
+				"recognition": "OCR",
+				"expected": "未建造|建造|未",
+				"roi": [118, 779, 158, 80]
+			}
+		]
 	},
 	"InSiegeOfTheSanctuaryIdolPage": {
 		"desc": "在庇护所之围神像页面",

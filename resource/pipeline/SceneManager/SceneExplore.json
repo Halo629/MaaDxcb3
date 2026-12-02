@@ -63,7 +63,7 @@
 			"[JumpBack]__ScenePrivateCloseADBExit",
 			"[JumpBack]__ScenePrivateDialogueExit",
 			"[JumpBack]ConfirmButton",
-			"[JumpBack]__ScenePrivateBattleResultHandle",
+			"[JumpBack]HandleBattleResult",
 			"[JumpBack]__ScenePrivateBattleExit",
 			"[JumpBack]__ScenePrivateMazeEndExplore",
 			"[JumpBack]__ScenePrivateMazeExit",

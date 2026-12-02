@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自定义战斗配置</title>
+<style>
+  :root {
+    --bg: #f4f5fb;
+    --card: #ffffff;
+    --primary: #5b6cff;
+    --primary-hover: #4a5ae8;
+    --danger: #ff5b6e;
+    --text: #1f2430;
+    --text-secondary: #6b7280;
+    --border: #e5e7f0;
+    --shadow: 0 8px 24px rgba(31, 36, 48, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #eef0ff 0%, #f7f8ff 40%, #f2f4fb 100%);
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 16px;
+    gap: 12px;
+  }
+
+  .header { text-align: center; }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .header p { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 14px 20px;
+  }
+
+  /* 配置页签 */
+  .config-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctab {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 6px 0 14px;
+    border-radius: 8px;
+    background: #f2f3f8;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .ctab.active { background: var(--primary); color: #fff; }
+  .ctab .ctab-name { white-space: nowrap; }
+  .ctab .icon-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .ctab .icon-btn:hover { background: rgba(0, 0, 0, 0.15); }
+  .ctab-add {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+    color: var(--primary);
+    background: #eef0ff;
+    font-size: 18px;
+  }
+  .ctab-add:hover { background: #e2e5ff; }
+
+  /* 规则列表：占满中间，内部滚动 */
+  .rule-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .rule-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .rule-scroll::-webkit-scrollbar { width: 8px; }
+  .rule-scroll::-webkit-scrollbar-thumb { background: #d3d7e8; border-radius: 4px; }
+  .rule-scroll::-webkit-scrollbar-thumb:hover { background: #bcc2dc; }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #fafbff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .rule:last-child { margin-bottom: 0; }
+  .rule:hover { border-color: #c7cdf5; box-shadow: 0 2px 8px rgba(91, 108, 255, 0.08); }
+
+  .idx {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.3px; }
+  .field select, .field input {
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field select:focus, .field input:focus { border-color: var(--primary); }
+  .field input[type="number"] { width: 90px; }
+
+  /* 数值步进器：可输入 + 上下调整 */
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    height: 36px;
+  }
+  .stepper input {
+    width: 62px;
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 0 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.15s;
+  }
+  .stepper input:focus { border-color: var(--primary); }
+  .stepper input::-webkit-inner-spin-button,
+  .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .stepper input[type="number"] { -moz-appearance: textfield; }
+  .step-btns {
+    display: flex;
+    flex-direction: column;
+    width: 26px;
+  }
+  .step-btns button {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #f2f3f8;
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .step-btns button:first-child { border-radius: 0 8px 0 0; border-bottom: none; }
+  .step-btns button:last-child { border-radius: 0 0 8px 0; }
+  .step-btns button:hover { background: #e8eaf2; color: var(--text); }
+
+  .del {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    margin-left: auto;
+  }
+  .del:hover { background: #fff0f2; color: var(--danger); }
+
+  /* 底部固定区 */
+  .bottom {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.05s;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-add { background: #eef0ff; color: var(--primary); }
+  .btn-add:hover { background: #e2e5ff; }
+
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(91, 108, 255, 0.3); }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-ghost { background: #f2f3f8; color: var(--text-secondary); }
+  .btn-ghost:hover { background: #e8eaf2; }
+
+  .out-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .out-row span { font-size: 14px; font-weight: 600; }
+  .out-row .btn-group { display: flex; gap: 8px; }
+
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-family: "SF Mono", "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    background: #fafbff;
+  }
+  textarea:focus { border-color: var(--primary); }
+  #output { height: 60px; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 36, 48, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    padding: 20px;
+  }
+  .modal.show { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(31, 36, 48, 0.2);
+    width: 100%;
+    max-width: 560px;
+    padding: 24px;
+  }
+  .modal-box h2 { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+  .modal-box textarea { min-height: 110px; margin-bottom: 14px; }
+  .modal-box input[type="text"] {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  .modal-box input[type="text"]:focus { border-color: var(--primary); }
+
+  .empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2430;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>自定义战斗配置</h1>
+      <p>配置战斗中的技能与战吼规则</p>
+    </div>
+
+    <!-- 配置页签 -->
+    <div class="card">
+      <div class="config-tabs" id="configTabs"></div>
+    </div>
+
+    <!-- 规则列表 -->
+    <div class="card rule-card">
+      <div class="rule-scroll" id="ruleList"></div>
+    </div>
+
+    <!-- 底部固定区 -->
+    <div class="bottom">
+      <div class="btn-row">
+        <button class="btn btn-add" onclick="addRule()">＋ 添加规则</button>
+        <button class="btn btn-add" onclick="openImport()">导入配置</button>
+      </div>
+
+      <div class="card">
+        <div class="out-row">
+          <span>生成的编码字符串</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="generate()">生成</button>
+            <button class="btn btn-add" onclick="copyOutput()">复制</button>
+          </div>
+        </div>
+        <textarea id="output" placeholder="点击「生成」后，这里会显示分享文字" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入配置模态框 -->
+  <div class="modal" id="importModal">
+    <div class="modal-box">
+      <h2>导入配置</h2>
+      <textarea id="codeInput" placeholder="粘贴分享的文字或链接，点击「解码」还原规则"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="importCode()">解码</button>
+        <button class="btn btn-ghost" onclick="closeImport()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重命名模态框 -->
+  <div class="modal" id="renameModal">
+    <div class="modal-box">
+      <h2>重命名配置</h2>
+      <input type="text" id="renameInput" placeholder="输入新的配置名">
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveRename()">确定</button>
+        <button class="btn btn-ghost" onclick="closeRename()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const MAX_RULES = 20;
+  const STORAGE_KEY = 'maadxcb3_battle_configs';
+  const MAGIC = 'battle';
+  const VERSION = 'v1';
+
+  const state = { configs: [], current: 0 };
+  let renamingIndex = -1;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function cur() { return state.configs[state.current]; }
+
+  function saveToStorage() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.configs) && data.configs.length > 0) {
+          state.configs = data.configs;
+          state.current = Math.min(data.current || 0, state.configs.length - 1);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function defaultName() {
+    return '配置' + (state.configs.length + 1);
+  }
+
+  function addConfig() {
+    state.configs.push({ name: defaultName(), rules: [] });
+    state.current = state.configs.length - 1;
+    saveToStorage();
+    render();
+    showToast('已添加「' + cur().name + '」');
+  }
+
+  function deleteConfig(i) {
+    if (state.configs.length <= 1) {
+      showToast('至少保留一个配置');
+      return;
+    }
+    const name = state.configs[i].name;
+    state.configs.splice(i, 1);
+    if (state.current > i) state.current--;
+    else if (state.current >= state.configs.length) state.current = state.configs.length - 1;
+    saveToStorage();
+    render();
+    showToast('已删除「' + name + '」');
+  }
+
+  function switchConfig(i) {
+    state.current = i;
+    saveToStorage();
+    render();
+  }
+
+  function openRename(i) {
+    renamingIndex = i;
+    document.getElementById('renameInput').value = state.configs[i].name;
+    document.getElementById('renameModal').classList.add('show');
+    document.getElementById('renameInput').focus();
+    document.getElementById('renameInput').select();
+  }
+
+  function closeRename() {
+    document.getElementById('renameModal').classList.remove('show');
+  }
+
+  function saveRename() {
+    const n = document.getElementById('renameInput').value.trim();
+    if (n) state.configs[renamingIndex].name = n;
+    closeRename();
+    saveToStorage();
+    render();
+  }
+
+  function addRule() {
+    if (cur().rules.length >= MAX_RULES) {
+      showToast('最多 ' + MAX_RULES + ' 条规则');
+      return;
+    }
+    cur().rules.push({ type: 'skill', trigger: 'time', value: 5, column: 1 });
+    saveToStorage();
+    render();
+  }
+
+  function removeRule(i) {
+    cur().rules.splice(i, 1);
+    saveToStorage();
+    render();
+  }
+
+  function updateRule(i, key, value) {
+    const r = cur().rules[i];
+    r[key] = value;
+    if (key === 'type' && value === 'skill') delete r.column;
+    if (key === 'type' && value === 'cry' && r.column === undefined) r.column = 1;
+    saveToStorage();
+    render();
+  }
+
+  function stepValue(i, delta) {
+    const r = cur().rules[i];
+    r.value = Math.max(0, (r.value || 0) + delta);
+    saveToStorage();
+    render();
+  }
+
+  function renderConfigTabs() {
+    const tabs = document.getElementById('configTabs');
+    let html = '';
+    state.configs.forEach((c, i) => {
+      const active = i === state.current ? 'active' : '';
+      html += `<div class="ctab ${active}" onclick="switchConfig(${i})">
+        <span class="ctab-name">${c.name}</span>
+        <button class="icon-btn" onclick="event.stopPropagation();openRename(${i})" title="重命名">✎</button>
+        <button class="icon-btn" onclick="event.stopPropagation();deleteConfig(${i})" title="删除">×</button>
+      </div>`;
+    });
+    html += `<div class="ctab ctab-add" onclick="addConfig()" title="添加配置">＋</div>`;
+    tabs.innerHTML = html;
+  }
+
+  function renderRules() {
+    const list = document.getElementById('ruleList');
+    if (cur().rules.length === 0) {
+      list.innerHTML = '<div class="empty">点击「添加规则」添加战斗配置</div>';
+      return;
+    }
+    let html = '';
+    cur().rules.forEach((r, i) => {
+      const isCry = r.type === 'cry';
+      html += `
+        <div class="rule">
+          <div class="idx">${i + 1}</div>
+          <div class="field">
+            <label>触发条件</label>
+            <select onchange="updateRule(${i},'trigger',this.value)">
+              <option value="time" ${r.trigger === 'time' ? 'selected' : ''}>第 x 秒</option>
+              <option value="bean" ${r.trigger === 'bean' ? 'selected' : ''}>豆子数 ≥ x</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>${r.trigger === 'time' ? '秒数' : '豆子数'}</label>
+            <div class="stepper">
+              <input type="number" min="0" value="${r.value}" onchange="updateRule(${i},'value',parseInt(this.value)||0)">
+              <div class="step-btns">
+                <button type="button" onclick="stepValue(${i},1)" title="增加">▲</button>
+                <button type="button" onclick="stepValue(${i},-1)" title="减少">▼</button>
+              </div>
+            </div>
+          </div>
+          <div class="field" ${isCry ? '' : 'style="visibility:hidden;"'}>
+            <label>战吼列</label>
+            <select onchange="updateRule(${i},'column',parseInt(this.value))">
+              <option value="1" ${r.column === 1 ? 'selected' : ''}>第 1 列</option>
+              <option value="2" ${r.column === 2 ? 'selected' : ''}>第 2 列</option>
+              <option value="3" ${r.column === 3 ? 'selected' : ''}>第 3 列</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>动作</label>
+            <select onchange="updateRule(${i},'type',this.value)">
+              <option value="skill" ${r.type === 'skill' ? 'selected' : ''}>使用技能</option>
+              <option value="cry" ${r.type === 'cry' ? 'selected' : ''}>战吼</option>
+            </select>
+          </div>
+          <button class="del" onclick="removeRule(${i})" title="删除">×</button>
+        </div>`;
+    });
+    list.innerHTML = html;
+  }
+
+  function render() {
+    renderConfigTabs();
+    renderRules();
+  }
+
+  function openImport() {
+    document.getElementById('codeInput').value = '';
+    document.getElementById('importModal').classList.add('show');
+  }
+
+  function closeImport() {
+    document.getElementById('importModal').classList.remove('show');
+  }
+
+  function encodeRules(rules) {
+    const json = JSON.stringify({ rules });
+    return btoa(unescape(encodeURIComponent(json)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeRules(code) {
+    let b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const json = decodeURIComponent(escape(atob(b64)));
+    const data = JSON.parse(json);
+    return Array.isArray(data.rules) ? data.rules : [];
+  }
+
+  function generate() {
+    const code = encodeRules(cur().rules);
+    const url = `MaaDxcb3://${MAGIC}/${VERSION}/${code}`;
+    const text = `这是我的战斗配置，发给你啦~\n${url}\n👆 复制这段文字，粘贴到MaaDxcb3战斗配置中就能直接用`;
+    document.getElementById('output').value = text;
+    showToast('已生成「' + cur().name + '」的配置');
+  }
+
+  function importCode() {
+    const text = document.getElementById('codeInput').value.trim();
+    if (!text) {
+      showToast('请先粘贴编码字符串');
+      return;
+    }
+    try {
+      const m = text.match(/MaaDxcb3:\/\/([^\/]+)\/(v\d+)\/([A-Za-z0-9_-]+)/);
+      if (!m) {
+        showToast('格式不支持：未找到战斗配置');
+        return;
+      }
+      if (m[1] !== MAGIC) {
+        showToast('格式不支持：不是战斗配置');
+        return;
+      }
+      if (m[2] !== VERSION) {
+        showToast('格式不支持：版本 ' + m[2] + ' 暂不支持');
+        return;
+      }
+      const rules = decodeRules(m[3]);
+      if (rules.length === 0) {
+        showToast('解码失败：格式不正确');
+        return;
+      }
+      cur().rules = rules;
+      saveToStorage();
+      render();
+      closeImport();
+      showToast('已导入 ' + rules.length + ' 条规则');
+    } catch (e) {
+      showToast('解码失败：格式不正确');
+    }
+  }
+
+  async function copyOutput() {
+    const text = document.getElementById('output').value;
+    if (!text) {
+      showToast('请先点击「生成」');
+      return;
+    }
+    const ok = await copyText(text);
+    showToast(ok ? '已复制到剪贴板' : '复制失败，请手动选中文本复制');
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e2) {
+        return false;
+      }
+    }
+  }
+
+  loadFromStorage();
+  if (state.configs.length === 0) {
+    state.configs.push({ name: '配置1', rules: [] });
+  }
+  render();
+</script>
+</body>
+</html>

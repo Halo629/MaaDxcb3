@@ -636,6 +636,7 @@
 		"rate_limit": 0,
 		"next": [
 			"InSiegeOfTheSanctuaryPage",
+			"SiegeOfTheSanctuaryNotUnlock",
 			"SiegeOfTheSanctuaryNotActivated",
 			"[JumpBack]SiegeOfTheSanctuaryPageEntry",
 			"[JumpBack]SceneEnterGuild"
@@ -658,6 +659,25 @@
 		"next": [
 			"ActivityNotEnabled"
 		]
+	},
+	"SiegeOfTheSanctuaryNotUnlock": {
+		"desc": "庇护所之围活动未解锁",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			"InGuildPage",
+			{
+				"recognition": "TemplateMatch",
+				"template": "guild/SiegeOfTheSanctuaryLock.png",
+				"roi": [369, 726, 78, 57]
+			}
+		],
+		"next": [
+			"TaskFail"
+		],
+		"focus": {"Node.Recognition.Succeeded": "庇护所之围活动未解锁"}
 	},
 	"SiegeOfTheSanctuaryPageEntry": {
 		"desc": "进入庇护所之围页面",
@@ -1131,11 +1151,10 @@
 		"all_of": ["InCampfire"],
 		"action": "Click",
 		"target_offset": [108, 54, -220, -120],
-		"post_wait_freezes": {
-			"time": 500,
-			"target": [193, 198, 371, 771],
-			"timeout": 3000
-		},
+		"pre_delay": 0,
+		"post_delay": 500,
+		"rate_limit": 0,
+		"timeout": 10000,
 		"next": [
 			"[JumpBack]HandleDialogue",
 			"InSelectDestinationPage",
