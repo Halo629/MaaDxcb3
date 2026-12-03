@@ -17,6 +17,7 @@
 		"desc": "月卡领取",
 		"max_hit": 1,
 		"next": [
+			"HandleMonthlyCardDialog",
 			"HandleWheelOfDreamDialog",
 			"InMonthlyCardPage",
 			"[JumpBack]SceneEnterMonthlyCardPage"
@@ -136,7 +137,15 @@
 		"all_of": ["InBagItemPageSortByDefault"],
 		"next": [
 			"BagItemPageClickAdvancedCard",
-			"[JumpBack]BagItemPageSwipeUp"
+			"[JumpBack]BagItemPageSwipeUp",
+			"BagItemPageAdvancedCardNotFound"
+		]
+	},
+	"BagItemPageAdvancedCardNotFound": {
+		"desc": "未找到进阶月卡",
+		"focus": {"Node.Recognition.Succeeded": "背包中未找到进阶月卡"},
+		"next": [
+			"SceneBack"
 		]
 	},
 	"BagItemPageFindAdvancedCard": {

@@ -1154,13 +1154,12 @@
 		"pre_delay": 0,
 		"post_delay": 500,
 		"rate_limit": 0,
-		"timeout": 10000,
+		"timeout": 5000,
 		"next": [
 			"[JumpBack]HandleDialogue",
 			"InSelectDestinationPage",
 			"InMap",
-			"[JumpBack]ClickFirstCanClickOption",
-			"SceneClickCampFire"
+			"[JumpBack]ClickFirstCanClickOption"
 		],
 		"on_error": [
 			"__ScenePrivateNextTrue"

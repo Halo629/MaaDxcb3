@@ -128,7 +128,6 @@
   }
   .rule:last-child { margin-bottom: 0; }
   .rule:hover { border-color: #c7cdf5; box-shadow: 0 2px 8px rgba(91, 108, 255, 0.08); }
-
   .idx {
     flex: none;
     width: 30px;
@@ -203,6 +202,113 @@
   .step-btns button:first-child { border-radius: 0 8px 0 0; border-bottom: none; }
   .step-btns button:last-child { border-radius: 0 0 8px 0; }
   .step-btns button:hover { background: #e8eaf2; color: var(--text); }
+
+  /* 自定义下拉框 */
+  .cselect {
+    position: relative;
+    height: 36px;
+    min-width: 96px;
+    width: fit-content;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+  .cselect.open { border-color: var(--primary); }
+  .cselect-val { flex: 1; white-space: nowrap; }
+  .cselect-arrow {
+    flex: none;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-secondary);
+    transition: transform 0.15s;
+  }
+  .cselect.open .cselect-arrow { transform: rotate(180deg); }
+  .cselect-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(31, 36, 48, 0.12);
+    list-style: none;
+    padding: 0;
+    display: none;
+    z-index: 50;
+    overflow: hidden;
+  }
+  .cselect.open .cselect-list { display: block; }
+  .cselect-list li {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cselect-list li:hover { background: #f0f1f9; }
+  .cselect-list li.selected { color: var(--primary); font-weight: 600; background: #eef0ff; }
+
+  /* 策略选择 */
+  .mode-row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .mode-label { font-size: 12px; color: var(--text-secondary); letter-spacing: 0.3px; }
+  .mode-switch {
+    display: inline-flex;
+    background: #f2f3f8;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-btn {
+    height: 30px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(31, 36, 48, 0.08); }
+  .mode-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  .mini-btn {
+    height: 30px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 7px;
+    background: #eef0ff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .mini-btn:hover { background: #e2e5ff; }
 
   .del {
     flex: none;
@@ -353,16 +459,12 @@
 
     <!-- 规则列表 -->
     <div class="card rule-card">
+      <div class="mode-row" id="modeRow"></div>
       <div class="rule-scroll" id="ruleList"></div>
     </div>
 
     <!-- 底部固定区 -->
     <div class="bottom">
-      <div class="btn-row">
-        <button class="btn btn-add" onclick="addRule()">＋ 添加规则</button>
-        <button class="btn btn-add" onclick="openImport()">导入配置</button>
-      </div>
-
       <div class="card">
         <div class="out-row">
           <span>生成的编码字符串</span>
@@ -371,7 +473,7 @@
             <button class="btn btn-add" onclick="copyOutput()">复制</button>
           </div>
         </div>
-        <textarea id="output" placeholder="点击「生成」后，这里会显示分享文字" readonly></textarea>
+        <textarea id="output" placeholder="点击「生成」后，这里会显示编码后的战斗配置" readonly></textarea>
       </div>
     </div>
   </div>
@@ -380,7 +482,7 @@
   <div class="modal" id="importModal">
     <div class="modal-box">
       <h2>导入配置</h2>
-      <textarea id="codeInput" placeholder="粘贴分享的文字或链接，点击「解码」还原规则"></textarea>
+      <textarea id="codeInput" placeholder="粘贴编码后的战斗配置，点击「解码」还原规则"></textarea>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="importCode()">解码</button>
         <button class="btn btn-ghost" onclick="closeImport()">取消</button>
@@ -391,7 +493,7 @@
   <!-- 重命名模态框 -->
   <div class="modal" id="renameModal">
     <div class="modal-box">
-      <h2>重命名配置</h2>
+      <h2 id="renameTitle">重命名配置</h2>
       <input type="text" id="renameInput" placeholder="输入新的配置名">
       <div class="btn-row">
         <button class="btn btn-primary" onclick="saveRename()">确定</button>
@@ -407,6 +509,15 @@
   const STORAGE_KEY = 'maadxcb3_battle_configs';
   const MAGIC = 'battle';
   const VERSION = 'v1';
+
+  const COLUMN_OPTIONS = [
+    { value: 1, label: '第 1 列' },
+    { value: 2, label: '第 2 列' },
+    { value: 3, label: '第 3 列' },
+  ];
+  const SKILL_OPTIONS = [
+    { value: 1, label: '小青' },
+  ];
 
   const state = { configs: [], current: 0 };
   let renamingIndex = -1;
@@ -424,6 +535,10 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  function normalizeMode(m) {
+    return (m === 'stage' || m === 'soultomb') ? 'soultomb' : 'dps';
+  }
+
   function loadFromStorage() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -431,6 +546,11 @@
         const data = JSON.parse(raw);
         if (Array.isArray(data.configs) && data.configs.length > 0) {
           state.configs = data.configs;
+          state.configs.forEach((c) => {
+            c.mode = normalizeMode(c.mode);
+            if (!Array.isArray(c.rules)) c.rules = [];
+            delete c.stages;
+          });
           state.current = Math.min(data.current || 0, state.configs.length - 1);
         }
       }
@@ -442,7 +562,7 @@
   }
 
   function addConfig() {
-    state.configs.push({ name: defaultName(), rules: [] });
+    state.configs.push({ name: defaultName(), mode: 'dps', rules: [] });
     state.current = state.configs.length - 1;
     saveToStorage();
     render();
@@ -491,10 +611,14 @@
 
   function addRule() {
     if (cur().rules.length >= MAX_RULES) {
-      showToast('最多 ' + MAX_RULES + ' 条规则');
+      showToast('最多 ' + MAX_RULES + ' 条策略');
       return;
     }
-    cur().rules.push({ type: 'skill', trigger: 'time', value: 5, column: 1 });
+    cur().rules.push(
+      cur().mode === 'soultomb'
+        ? { type: 'cry', trigger: 'bean', value: 4, column: 1, count: 1 }
+        : { type: 'cry', trigger: 'time', value: 5, column: 1, count: 1 }
+    );
     saveToStorage();
     render();
   }
@@ -505,21 +629,81 @@
     render();
   }
 
-  function updateRule(i, key, value) {
-    const r = cur().rules[i];
+  function applyRuleChange(r, key, value) {
     r[key] = value;
-    if (key === 'type' && value === 'skill') delete r.column;
-    if (key === 'type' && value === 'cry' && r.column === undefined) r.column = 1;
+    if (key === 'type') {
+      if (value === 'skill') {
+        delete r.column;
+        delete r.count;
+        if (r.skill === undefined) r.skill = 1;
+      } else {
+        if (r.column === undefined) r.column = 1;
+        if (r.count === undefined) r.count = 1;
+        delete r.skill;
+      }
+    }
+    if (key === 'trigger') {
+      if (value === 'boss' || value === 'none') {
+        delete r.value;
+      } else if (value === 'bean') {
+        if (r.value === undefined || r.value < 1 || r.value > 6) r.value = 4;
+      } else if (r.value === undefined || r.value < 0) {
+        r.value = 5;
+      }
+    }
+    if (key === 'value' && r.trigger === 'bean') {
+      r.value = Math.min(6, Math.max(1, r.value));
+    }
+    if (key === 'count') {
+      r.count = Math.min(10, Math.max(1, r.count));
+    }
+  }
+
+  function updateRule(i, key, value) {
+    applyRuleChange(cur().rules[i], key, value);
     saveToStorage();
     render();
   }
 
-  function stepValue(i, delta) {
+  function stepField(i, field, delta) {
     const r = cur().rules[i];
-    r.value = Math.max(0, (r.value || 0) + delta);
+    if (field === 'count') {
+      r.count = Math.min(10, Math.max(1, (r.count ?? 1) + delta));
+    } else {
+      const min = r.trigger === 'bean' ? 1 : 0;
+      const max = r.trigger === 'bean' ? 6 : 9999;
+      r.value = Math.min(max, Math.max(min, (r.value ?? min) + delta));
+    }
     saveToStorage();
     render();
   }
+
+  function toggleCSelect(el) {
+    const willOpen = !el.classList.contains('open');
+    document.querySelectorAll('.cselect.open').forEach((e) => e.classList.remove('open'));
+    if (willOpen) el.classList.add('open');
+  }
+
+  function cselectHtml(updPrefix, key, value, options) {
+    const found = options.find((o) => String(o.value) === String(value));
+    const label = found ? found.label : options[0].label;
+    const lis = options
+      .map(
+        (o) => `<li class="${String(o.value) === String(value) ? 'selected' : ''}" onclick='event.stopPropagation();${updPrefix},"${key}",${JSON.stringify(o.value)})'>${o.label}</li>`
+      )
+      .join('');
+    return `<div class="cselect" onclick="toggleCSelect(this)">
+      <span class="cselect-val">${label}</span>
+      <span class="cselect-arrow"></span>
+      <ul class="cselect-list">${lis}</ul>
+    </div>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cselect')) {
+      document.querySelectorAll('.cselect.open').forEach((el) => el.classList.remove('open'));
+    }
+  });
 
   function renderConfigTabs() {
     const tabs = document.getElementById('configTabs');
@@ -536,58 +720,116 @@
     tabs.innerHTML = html;
   }
 
+  function triggerOptions(mode) {
+    if (mode === 'soultomb') {
+      return [
+        { value: 'bean', label: '豆子数 ≥' },
+        { value: 'boss', label: '等待BOSS（魂墓适用）' },
+        { value: 'none', label: '无' },
+      ];
+    }
+    return [
+      { value: 'time', label: '第 x 秒' },
+      { value: 'bean', label: '豆子数 ≥ x' },
+    ];
+  }
+
+  function renderRuleHtml(i, r, mode) {
+    const isCry = r.type === 'cry';
+    const needValue = r.trigger === 'time' || r.trigger === 'bean';
+    const isBean = r.trigger === 'bean';
+
+    const extraField = isCry
+      ? `<div class="field">
+          <label>战吼列</label>
+          ${cselectHtml(`updateRule(${i}`, 'column', r.column, COLUMN_OPTIONS)}
+        </div>
+        <div class="field">
+          <label>次数</label>
+          <div class="stepper">
+            <input type="number" min="1" max="10" value="${r.count ?? 1}" onchange="updateRule(${i},'count',parseInt(this.value)||1)">
+            <div class="step-btns">
+              <button type="button" onclick="stepField(${i},'count',1)" title="增加">▲</button>
+              <button type="button" onclick="stepField(${i},'count',-1)" title="减少">▼</button>
+            </div>
+          </div>
+        </div>`
+      : `<div class="field">
+          <label>技能</label>
+          ${cselectHtml(`updateRule(${i}`, 'skill', r.skill, SKILL_OPTIONS)}
+        </div>`;
+
+    const valueField = needValue
+      ? `<div class="field">
+          <label>${r.trigger === 'time' ? '秒数' : '豆子数'}</label>
+          <div class="stepper">
+            <input type="number" min="${isBean ? 1 : 0}"${isBean ? ' max="6"' : ''} value="${r.value}" onchange="updateRule(${i},'value',parseInt(this.value)||0)">
+            <div class="step-btns">
+              <button type="button" onclick="stepField(${i},'value',1)" title="增加">▲</button>
+              <button type="button" onclick="stepField(${i},'value',-1)" title="减少">▼</button>
+            </div>
+          </div>
+        </div>`
+      : '';
+
+    return `
+      <div class="rule">
+        <div class="idx">${i + 1}</div>
+        <div class="field">
+          <label>触发条件</label>
+          ${cselectHtml(`updateRule(${i}`, 'trigger', r.trigger, triggerOptions(mode))}
+        </div>
+        ${valueField}
+        <div class="field">
+          <label>动作</label>
+          ${cselectHtml(`updateRule(${i}`, 'type', r.type, [
+            { value: 'skill', label: '使用技能' },
+            { value: 'cry', label: '战吼' },
+          ])}
+        </div>
+        ${extraField}
+        <button class="del" onclick="removeRule(${i})" title="删除">×</button>
+      </div>`;
+  }
+
   function renderRules() {
     const list = document.getElementById('ruleList');
-    if (cur().rules.length === 0) {
-      list.innerHTML = '<div class="empty">点击「添加规则」添加战斗配置</div>';
+    const c = cur();
+    if (c.rules.length === 0) {
+      list.innerHTML = '<div class="empty">点击「添加策略」添加战斗配置</div>';
       return;
     }
     let html = '';
-    cur().rules.forEach((r, i) => {
-      const isCry = r.type === 'cry';
-      html += `
-        <div class="rule">
-          <div class="idx">${i + 1}</div>
-          <div class="field">
-            <label>触发条件</label>
-            <select onchange="updateRule(${i},'trigger',this.value)">
-              <option value="time" ${r.trigger === 'time' ? 'selected' : ''}>第 x 秒</option>
-              <option value="bean" ${r.trigger === 'bean' ? 'selected' : ''}>豆子数 ≥ x</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>${r.trigger === 'time' ? '秒数' : '豆子数'}</label>
-            <div class="stepper">
-              <input type="number" min="0" value="${r.value}" onchange="updateRule(${i},'value',parseInt(this.value)||0)">
-              <div class="step-btns">
-                <button type="button" onclick="stepValue(${i},1)" title="增加">▲</button>
-                <button type="button" onclick="stepValue(${i},-1)" title="减少">▼</button>
-              </div>
-            </div>
-          </div>
-          <div class="field" ${isCry ? '' : 'style="visibility:hidden;"'}>
-            <label>战吼列</label>
-            <select onchange="updateRule(${i},'column',parseInt(this.value))">
-              <option value="1" ${r.column === 1 ? 'selected' : ''}>第 1 列</option>
-              <option value="2" ${r.column === 2 ? 'selected' : ''}>第 2 列</option>
-              <option value="3" ${r.column === 3 ? 'selected' : ''}>第 3 列</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>动作</label>
-            <select onchange="updateRule(${i},'type',this.value)">
-              <option value="skill" ${r.type === 'skill' ? 'selected' : ''}>使用技能</option>
-              <option value="cry" ${r.type === 'cry' ? 'selected' : ''}>战吼</option>
-            </select>
-          </div>
-          <button class="del" onclick="removeRule(${i})" title="删除">×</button>
-        </div>`;
+    c.rules.forEach((r, i) => {
+      html += renderRuleHtml(i, r, c.mode);
     });
     list.innerHTML = html;
   }
 
+  function renderModeRow() {
+    const row = document.getElementById('modeRow');
+    const m = cur().mode || 'dps';
+    row.innerHTML = `
+      <span class="mode-label">策略</span>
+      <div class="mode-switch">
+        <button class="mode-btn ${m === 'soultomb' ? 'active' : ''}" onclick="setMode('soultomb')">魂墓策略</button>
+        <button class="mode-btn ${m === 'dps' ? 'active' : ''}" onclick="setMode('dps')">打桩策略</button>
+      </div>
+      <div class="mode-actions">
+        <button class="mini-btn" onclick="openImport()">导入配置</button>
+        <button class="mini-btn" onclick="addRule()">＋ 添加策略</button>
+      </div>`;
+  }
+
+  function setMode(mode) {
+    cur().mode = mode;
+    saveToStorage();
+    render();
+  }
+
   function render() {
     renderConfigTabs();
+    renderModeRow();
     renderRules();
   }
 
@@ -600,8 +842,8 @@
     document.getElementById('importModal').classList.remove('show');
   }
 
-  function encodeRules(rules) {
-    const json = JSON.stringify({ rules });
+  function encodeRules(mode, rules) {
+    const json = JSON.stringify({ mode, rules });
     return btoa(unescape(encodeURIComponent(json)))
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
@@ -610,12 +852,12 @@
     let b64 = code.replace(/-/g, '+').replace(/_/g, '/');
     while (b64.length % 4) b64 += '=';
     const json = decodeURIComponent(escape(atob(b64)));
-    const data = JSON.parse(json);
-    return Array.isArray(data.rules) ? data.rules : [];
+    return JSON.parse(json);
   }
 
   function generate() {
-    const code = encodeRules(cur().rules);
+    const c = cur();
+    const code = encodeRules(c.mode, c.rules);
     const url = `MaaDxcb3://${MAGIC}/${VERSION}/${code}`;
     const text = `这是我的战斗配置，发给你啦~\n${url}\n👆 复制这段文字，粘贴到MaaDxcb3战斗配置中就能直接用`;
     document.getElementById('output').value = text;
@@ -642,16 +884,25 @@
         showToast('格式不支持：版本 ' + m[2] + ' 暂不支持');
         return;
       }
-      const rules = decodeRules(m[3]);
-      if (rules.length === 0) {
+      const data = decodeRules(m[3]);
+      if (!data) {
+        showToast('解码失败：格式不正确');
+        return;
+      }
+      let rules = data.rules;
+      if (!Array.isArray(rules) && Array.isArray(data.stages)) {
+        rules = data.stages.reduce((arr, s) => arr.concat(Array.isArray(s.rules) ? s.rules : []), []);
+      }
+      if (!Array.isArray(rules) || rules.length === 0) {
         showToast('解码失败：格式不正确');
         return;
       }
       cur().rules = rules;
+      cur().mode = normalizeMode(data.mode);
       saveToStorage();
       render();
       closeImport();
-      showToast('已导入 ' + rules.length + ' 条规则');
+      showToast('已导入 ' + rules.length + ' 条策略');
     } catch (e) {
       showToast('解码失败：格式不正确');
     }
@@ -690,7 +941,7 @@
 
   loadFromStorage();
   if (state.configs.length === 0) {
-    state.configs.push({ name: '配置1', rules: [] });
+    state.configs.push({ name: '配置1', mode: 'dps', rules: [] });
   }
   render();
 </script>

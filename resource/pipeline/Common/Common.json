@@ -67,7 +67,7 @@
 		"all_of": ["RewardPopup"],
 		"action": "ClickKey",
 		"key": 111,
-		"pre_delay": 150,
+		"pre_delay": 0,
 		"rate_limit": 0,
 		"post_delay": 0,
 		"timeout": 2000,

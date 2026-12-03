@@ -450,17 +450,35 @@
 	},
 	"ShadowMirrorComplete": {
 		"desc": "掠影之境活动已完成",
-		"recognition": "And",
-		"all_of": [
-			"InShadowMirrorPage",
+		"recognition": "Or",
+		"any_of": [
 			{
-				"recognition": "OCR",
-				"expected": "700",
-				"roi": [381, 443, 50, 33],
-				"only_rec": true
+				"recognition": "And",
+				"all_of": [
+					"InShadowMirrorPage",
+					{
+						"recognition": "OCR",
+						"expected": "700",
+						"roi": [381, 443, 50, 33],
+						"only_rec": true
+					}
+				]
+			},
+			{
+				"recognition": "And",
+				"all_of": [
+					"InShadowMirrorPage",
+					{
+						"recognition": "OCR",
+						"expected": "所有幻影已全部释放|幻影|全部|释放",
+						"roi": [185, 568, 349, 50],
+						"only_rec": true
+					}
+				]
 			}
 		],
 		"next": [
+			"[JumpBack]ConfirmButton",
 			"SceneBack"
 		]
 	},

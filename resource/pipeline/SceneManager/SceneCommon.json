@@ -19,9 +19,14 @@
 		"recognition": "And",
 		"all_of": [
 			{
-				"recognition": "OCR",
-				"roi": [134, 501, 465, 264],
-				"expected": "确认退出游戏吗|确认退出|现在还早|再玩一会|再玩"
+				"recognition": "Or",
+				"any_of": [
+					{
+						"recognition": "OCR",
+						"roi": [103, 500, 533, 406],
+						"expected": "确认退出游戏吗|确认退出|退出游戏|退出|现在还早|再玩一会|再玩"
+					}
+				]
 			},
 			"CancelButton"
 		],

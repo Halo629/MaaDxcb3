@@ -810,6 +810,21 @@
 			}
 		]
 	},
+	"InHeartRealmPage": {
+		"desc": "在心之集域选择地图界面",
+		"recognition": "And",
+		"all_of": [
+			"SelectDestinationPageHasHeartRealm",
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [6, 200, 140],
+				"upper": [8, 233, 200],
+				"roi": "SelectDestinationPageHasHeartRealm",
+				"count": 30
+			}
+		]
+	},
 	"InRefineFormationPage": {
 		"desc": "判断是否在炼成阵页面",
 		"recognition": "OCR",
