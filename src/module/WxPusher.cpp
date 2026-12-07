@@ -125,15 +125,40 @@ std::string escapeJson(const std::string& s)
     }
     return out;
 }
+
+// 转义 HTML 特殊字符，供 HTML 消息（contentType=2）使用
+std::string escapeHtml(const std::string& s)
+{
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s) {
+        switch (c) {
+        case '&':
+            out += "&amp;";
+            break;
+        case '<':
+            out += "&lt;";
+            break;
+        case '>':
+            out += "&gt;";
+            break;
+        default:
+            out += c;
+            break;
+        }
+    }
+    return out;
+}
 }
 
 // ===== WxPusher SPT 推送 =====
 namespace
 {
 // 发送消息，返回是否成功。失败时等 5 秒重试，最多重试 20 次（应对限流/网络抖动）
-bool pushMessage(const std::string& spt, const std::string& content)
+// contentType：1=文本，2=HTML（支持颜色）
+bool pushMessage(const std::string& spt, const std::string& content, int contentType = 1)
 {
-    std::string body = "{\"content\":\"" + escapeJson(content) + "\",\"summary\":\"MaaDxcb3\",\"contentType\":1,\"spt\":\"" + spt + "\"}";
+    std::string body = "{\"content\":\"" + escapeJson(content) + "\",\"summary\":\"MaaDxcb3\",\"contentType\":" + std::to_string(contentType) + ",\"spt\":\"" + spt + "\"}";
     const std::string url = "https://wxpusher.zjiecode.com/api/send/message/simple-push";
 
     for (int attempt = 0; attempt <= 20; ++attempt) {
@@ -353,7 +378,9 @@ void handleWsMessage(const std::string& raw)
     }
 
     if (g_wxpusher.enabled && !g_wxpusher.spt.empty()) {
-        LogUtils::pushLog(nowTime() + " " + status + ": " + name);
+        // 任务失败用红色
+        std::string color = (msg == "Tasker.Task.Failed") ? "#ef4444" : "";
+        LogUtils::pushLog(nowTime() + " " + status + ": " + name, color);
     }
 }
 
@@ -423,12 +450,16 @@ void pushThreadFunc()
         auto now = std::chrono::steady_clock::now();
 
         // 非阻塞取所有日志，累积到全局 pendingLogs（任务完成时由 handleWsMessage 同步 flush）
-        std::string log;
+        LogEntry log;
         bool got = false;
         while (LogUtils::tryPopLog(log)) {
             std::lock_guard<std::mutex> lock(g_pendingLogsMutex);
-            g_pendingLogs += log;
-            g_pendingLogs += "\n";
+            std::string line = escapeHtml(log.text);
+            if (!log.color.empty()) {
+                line = "<span style=\"color:" + log.color + "\">" + line + "</span>";
+            }
+            g_pendingLogs += line;
+            g_pendingLogs += "<br>";
             got = true;
         }
         if (got) {
@@ -459,7 +490,7 @@ void pushThreadFunc()
                         g_pendingLogs.clear();
                     }
                     if (!toPush.empty()) {
-                        pushMessage(g_wxpusher.spt, toPush);
+                        pushMessage(g_wxpusher.spt, toPush, 2); // HTML，支持颜色
                     }
                     lastPushTime = now;
                 }
@@ -473,7 +504,7 @@ void pushThreadFunc()
                     g_pendingLogs.clear();
                 }
                 if (!toPush.empty()) {
-                    pushMessage(g_wxpusher.spt, toPush);
+                    pushMessage(g_wxpusher.spt, toPush, 2); // HTML，支持颜色
                 }
             }
         }
@@ -550,24 +581,35 @@ void waitWxPusherFinish()
             toPush = g_pendingLogs;
             g_pendingLogs.clear();
         }
-        while (!toPush.empty() && (toPush.back() == '\n' || toPush.back() == '\r')) {
-            toPush.pop_back();
+        // pendingLogs 已是 HTML 格式（<br> 换行、<span> 颜色），去掉末尾多余的 <br>
+        while (!toPush.empty()) {
+            size_t n = toPush.size();
+            if (n >= 4 && toPush.substr(n - 4) == "<br>") {
+                toPush.erase(n - 4);
+            }
+            else {
+                break;
+            }
         }
-        std::string log;
+        LogEntry log;
         while (LogUtils::tryPopLog(log)) {
             if (!toPush.empty()) {
-                toPush += "\n";
+                toPush += "<br>";
             }
-            toPush += log;
+            std::string line = escapeHtml(log.text);
+            if (!log.color.empty()) {
+                line = "<span style=\"color:" + log.color + "\">" + line + "</span>";
+            }
+            toPush += line;
         }
 
         // 完成通知放最后，保持整体时间递增
         if (!toPush.empty()) {
-            toPush += "\n";
+            toPush += "<br>";
         }
         toPush += nowTime() + " 任务已全部运行完成，推送功能已关闭";
 
-        pushMessage(g_wxpusher.spt, toPush);
+        pushMessage(g_wxpusher.spt, toPush, 2); // HTML
     }
     g_pushThreadRunning = false;
 }

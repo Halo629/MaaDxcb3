@@ -8,7 +8,7 @@
 		"custom_action": "LoadBattleStrategy",
 		"next": [
 			"[JumpBack]ResetChallengeData",
-			"LordChallengeStart",
+			"[JumpBack]LordChallengeStart",
 			"LordChallengeComplete",
 			"[JumpBack]AscensionLordTrialEntry",
 			"[JumpBack]AscensionEntry",
@@ -73,7 +73,15 @@
 		"roi": [105, 972, 532, 183],
 		"action": "Click",
 		"post_delay": 700,
-		"pre_delay": 0
+		"pre_delay": 500,
+		"timeout": 2000,
+		"next": [
+			"BattleStartOut"
+		],
+		"on_error": [
+			"LordChallenge",
+			"__ScenePrivateNextTrue"
+		]
 	},
 	"LordChallengeStart": {
 		"desc": "开始挑战领主",
@@ -90,9 +98,7 @@
 		},
 		"next": [
 			"[JumpBack]PrintBattleStart",
-			"BattleAI",
-			"[JumpBack]BattleStartOut",
-			"[JumpBack]LordChallenge"
+			"LordChallenge"
 		]
 	},
 	"LordChallengeComplete": {

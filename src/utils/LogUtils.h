@@ -10,6 +10,13 @@ enum class LogLevel
     Error = 3,
 };
 
+// 日志队列元素（文本 + 颜色，供消息推送按颜色渲染）
+struct LogEntry
+{
+    std::string text;
+    std::string color; // 空表示无色
+};
+
 // 纯 C++ 日志，双写：
 //   - stdout（Info 及以上）：无色消息直接输出；带色消息用 <span style="color:..."> 包裹，
 //     MXU 日志面板通过富文本渲染上色（agent 的 stdout 本身固定渲染为灰色，不识别 ANSI/裸色值）。
@@ -30,8 +37,8 @@ public:
     static std::string getRecentLogs();
 
     // 非阻塞取一条日志（生产者-消费者模型），有日志返回 true，无日志返回 false
-    static bool tryPopLog(std::string& out);
+    static bool tryPopLog(LogEntry& out);
 
     // 仅入队（不输出 stdout、不写文件），供消息推送消费者线程统一消费
-    static void pushLog(const std::string& message);
+    static void pushLog(const std::string& message, const std::string& color = "");
 };

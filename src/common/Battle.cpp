@@ -280,8 +280,12 @@ static bool isSkillReady(MaaContext* context, int skillType, MaaRect* outBox)
     return hit;
 }
 
+static void closeBattlePopup(MaaContext* context);
+
 static bool useSkill(MaaContext* context, const MaaRect& skillPoint)
 {
+    closeBattlePopup(context); // 释放技能前检测并关闭弹框
+
     auto* ctrl = MaaTaskerGetController(MaaContextGetTasker(context));
     auto id = MaaControllerPostClick(ctrl, skillPoint.x, skillPoint.y);
     MaaControllerWait(ctrl, id);
@@ -427,16 +431,14 @@ static void pauseAndResumeBattle(MaaContext* context)
 }
 
 // 复活角色：单帧检测到角色死亡且还有免费复活次数时，点击复活按钮（非阻塞）
-static void reviveDeadRole(MaaContext* context)
+static void reviveDeadRole(MaaContext* context, const MaaImageBuffer* img)
 {
-    ScreenCap cap(context);
-
     MaaRect deadBox;
-    if (!doRecognition(context, cap.img, "RoleDead", "{}", &deadBox, nullptr)) {
+    if (!doRecognition(context, img, "RoleDead", "{}", &deadBox, nullptr)) {
         return;
     }
     // 还有免费复活次数才复活
-    if (!doRecognition(context, cap.img, "BattleFreeReviveCount", "{}", nullptr, nullptr)) {
+    if (!doRecognition(context, img, "BattleFreeReviveCount", "{}", nullptr, nullptr)) {
         return;
     }
 
@@ -461,7 +463,6 @@ static bool checkBossFilterAfterPause(MaaContext* context);
 static void closeBattlePopup(MaaContext* context)
 {
     ScreenCap cap(context);
-    
     if (doRecognition(context, cap.img, "ConfirmButton", "{}", nullptr, nullptr)) {
         MaaContextRunTask(context, "BattlePopup", "{}");
     }
@@ -483,9 +484,9 @@ static void pauseBattleCry(MaaContext* context, int cryColumn, int count)
         if (exitLoop(context)) {
             return;
         }
-        reviveDeadRole(context);
-        closeBattlePopup(context);
         ScreenCap cap(context);
+        reviveDeadRole(context,cap.img);
+        closeBattlePopup(context);
         pauseBattle(context);
         if (!checkBossFilterAfterPause(context)) {
             return; // 不满足 BOSS 筛选，已退出战斗
@@ -518,7 +519,8 @@ static void quickBattleCryImpl(MaaContext* context, int cryColumn, bool needPaus
         if (exitLoop(context)) {
             return;
         }
-        reviveDeadRole(context);
+        ScreenCap cap(context);
+        reviveDeadRole(context,cap.img);
         closeBattlePopup(context);
         if (needPause) {
             pauseBattle(context);
@@ -568,7 +570,8 @@ static void battleCry(MaaContext* context, int cryColumn, int beanCountBeforeCry
         if (isBattleEnd(context)) {
             return;
         }
-        reviveDeadRole(context);
+        ScreenCap cap(context);
+        reviveDeadRole(context, cap.img);
         closeBattlePopup(context);
         auto ctrl = MaaTaskerGetController(MaaContextGetTasker(context));
         auto s = MaaControllerPostSwipe(ctrl, col.beginX, col.beginY, col.endX, col.endY, col.duration);
@@ -902,7 +905,9 @@ static void runRuleList(MaaContext* context, const std::vector<BattleRule>& rule
         if (exitLoop(context)) {
             return;
         }
-        reviveDeadRole(context);
+        ScreenCap cap(context);
+        reviveDeadRole(context, cap.img);
+        closeBattlePopup(context); // 等待触发条件期间也检测并关闭弹框
 
         int remaining = readRemainingTime(context);
         if (remaining == -1) {
@@ -1061,7 +1066,7 @@ static bool runDefaultStrategy(MaaContext* context)
             return true;
         }
         // 复活角色
-        reviveDeadRole(context);
+        reviveDeadRole(context, cap.img);
         // 获取战斗剩余时间
         int remaining = readRemainingTime(context);
         if (remaining == -1) {

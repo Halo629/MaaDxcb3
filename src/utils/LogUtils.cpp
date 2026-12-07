@@ -16,7 +16,7 @@ std::mutex g_mutex;
 std::string g_logBuffer; // 最近输出到界面的日志（纯文本，供消息推送读取）
 
 // 生产者-消费者日志队列：write 入队，tryPopLog 消费
-std::queue<std::string> g_logQueue;
+std::queue<LogEntry> g_logQueue;
 std::mutex g_logQueueMutex;
 
 constexpr LogLevel kStdoutLevel = LogLevel::Info;
@@ -131,7 +131,7 @@ void write(LogLevel lv, const std::string& message, const std::string& color = "
     // 入队（生产者-消费者模型，供消息推送消费者线程消费）
     {
         std::lock_guard<std::mutex> lock(g_logQueueMutex);
-        g_logQueue.push(message);
+        g_logQueue.push({ message, color });
     }
 }
 }
@@ -170,7 +170,7 @@ std::string LogUtils::getRecentLogs()
     return g_logBuffer;
 }
 
-bool LogUtils::tryPopLog(std::string& out)
+bool LogUtils::tryPopLog(LogEntry& out)
 {
     std::lock_guard<std::mutex> lock(g_logQueueMutex);
     if (g_logQueue.empty()) {
@@ -181,8 +181,8 @@ bool LogUtils::tryPopLog(std::string& out)
     return true;
 }
 
-void LogUtils::pushLog(const std::string& message)
+void LogUtils::pushLog(const std::string& message, const std::string& color)
 {
     std::lock_guard<std::mutex> lock(g_logQueueMutex);
-    g_logQueue.push(message);
+    g_logQueue.push({ message, color });
 }

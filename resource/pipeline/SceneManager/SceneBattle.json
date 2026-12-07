@@ -128,9 +128,18 @@
 		"all_of": ["ConfirmButton"],
 		"next": [
 			"BattleResumed",
-			"[JumpBack]ResumeBattle",
-			"[JumpBack]ConfirmButton"
+			"[JumpBack]QuickConfirm",
+			"[JumpBack]ResumeBattle"
 		]
+	},
+	"QuickConfirm": {
+		"desc": "快速确认",
+		"recognition": "And",
+		"pre_delay": 0,
+		"post_delay": 200,
+		"rate_limit": 0,
+		"all_of": ["ConfirmButton"],
+		"action": "Click"
 	},
 	"ResumeBattle": {
 		"desc": "恢复战斗",
