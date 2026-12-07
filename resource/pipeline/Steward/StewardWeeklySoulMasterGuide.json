@@ -50,7 +50,7 @@
 		"recognition": "And",
 		"all_of": ["InSoulMasterGuideWeeklyPage"],
 		"next": [
-			"SceneBack"
+			"PressEsc"
 		]
 	},
 	"SoulMasterGuideWeeklyCollect": {
