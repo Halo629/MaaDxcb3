@@ -70,7 +70,7 @@
 			"CarriageShopSunshineCount",
 			{
 				"recognition": "OCR",
-				"expected": "^(3[5-9][0-9]{2}|[4-9][0-9]{3}|[1-9][0-9]{4,})$",
+				"expected": "(3[5-9][0-9]{2}|[4-9][0-9]{3}|[1-9][0-9]{4,})$",
 				"roi": "CarriageShopSunshineCount",
 				"roi_offset": [-2, -2, 4, 4],
 				"only_rec": true

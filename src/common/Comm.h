@@ -339,9 +339,20 @@ json::value getDefaultSoulUpgradeConfig();
 // 全局用户配置（SaveConfig 动作写入，战斗/魔魂升级读取）
 extern UserBattleConfig g_user_battle;
 extern SoulUpgradeConfig g_user_soul;
+extern BattleStrategyConfig g_battle_strategy;
+extern bool g_battle_strategy_debug;
 
 // 把节点 attach 解析进全局结构体（SaveConfig 与 SwitchServerAct 共用）
 void parseUserConfig(const json::value& attach);
 
+// 解析网页生成的战斗策略编码（完整分享文本或纯 base64url），成功返回 true 并写入 out
+bool parseBattleStrategy(const std::string& code, BattleStrategyConfig& out);
+
 // 注册自定义动作（ClearHitCount 等）
 void registerCustomComm(MaaResource* res, void* user_data);
+
+// WxPusher 消息推送：推送最近输出的日志（不侵入现有业务逻辑，由调用方在合适时机触发）
+void pushWxPusherMessage();
+void registerCustomWxPusher(MaaResource* res, void* user_data);
+// 等待推送线程收尾完成（任务结束后、agent 断开前调用，确保剩余日志在进程退出前推送出去）
+void waitWxPusherFinish();

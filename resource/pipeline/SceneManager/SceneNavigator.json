@@ -10,6 +10,7 @@
 		},
 		"timeout": 10000,
 		"next": [
+			"[JumpBack]__ScenePrivateCloseADBExit",
 			"[JumpBack]FormationCollectPopup",
 			"[JumpBack]SignIn",
 			"[JumpBack]WelfareCollect",
@@ -23,10 +24,11 @@
 			"[JumpBack]__ScenePrivateReturnSecretRealm",
 			"[JumpBack]__ScenePrivateReturnRisk",
 			"[JumpBack]LoginPageClickStartGameButton",
-			"[JumpBack]LoginPageEventsHandle"
+			"[JumpBack]LoginPageEventsHandle",
+			"[JumpBack]PressEsc"
 		],
 		"on_error": [
-			"PressEsc"
+			"__ScenePrivateNextTrue"
 		]
 	},
 	"SceneEnterEngravePage": {

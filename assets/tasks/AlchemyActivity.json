@@ -5,7 +5,7 @@
             "label": "🪨引石化灵",
             "entry": "PetrifySpiritStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         },
         {
@@ -13,7 +13,7 @@
             "label": "⚗️点石成金",
             "entry": "TransmutationCircleStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         }, 
         {
@@ -21,7 +21,7 @@
             "label": "💎萃石成英",
             "entry": "StoneEssenceStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         },
         {
@@ -29,7 +29,7 @@
             "label": "🌟织星成辉",
             "entry": "StellarWeaveGloryStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         },
         {
@@ -37,7 +37,7 @@
             "label": "🃏塔罗牌",
             "entry": "TarotCardStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         },
         {
@@ -45,7 +45,7 @@
             "label": "🧙‍♀️女巫的魔法盛宴",
             "entry": "WitchsFeastOfMagicStart",
             "group": [
-                "activity_tasks"
+                "midas_touch_tasks"
             ]
         }
     ]

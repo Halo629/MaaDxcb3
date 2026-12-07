@@ -8,6 +8,7 @@
 		"next": [
 			"[JumpBack]CollapseSideBar",
 			"FerdinandBattleEntry",
+			"[JumpBack]ZoomInMaxBefore",
 			"[JumpBack]SceneClickCampFire",
 			"[JumpBack]SceneEnterMainPage"
 		],
@@ -63,12 +64,87 @@
 		"max_hit": 1,
 		"recognition": "And",
 		"all_of": ["InIsleOfTimesEnd"],
+		"rate_limit": 0,
+		"pre_delay": 0,
+		"post_delay": 0,
 		"next": [
-			"[JumpBack]FerdinandInIsleOfTimesEndSwipeRight",
+			"[JumpBack]FindFerdinandInIsleOfTimesEndLeft",
+			"FerdinandInIsleOfTimesEndLeft",
+			"[JumpBack]FindFerdinandInIsleOfTimesEndRight",
 			"HasFerdinand",
-			"[JumpBack]IsleOfTimesEndFortressWall",
-			"[JumpBack]FerdinandInIsleOfTimesEndSwipeLeft",
 			"FerdinandNotFound"
+		]
+	},
+	"FindFerdinandInIsleOfTimesEndLeft": {
+		"desc": "在时之尽头的孤岛左侧找费迪南德",
+		"max_hit": 1,
+		"rate_limit": 0,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"timeout": 8000,
+		"next": [
+			"IsleOfTimesEndWindmill",
+			"[JumpBack]FerdinandInIsleOfTimesEndSwipeRight"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"FindFerdinandInIsleOfTimesEndRight": {
+		"desc": "在时之尽头的孤岛右侧找费迪南德",
+		"max_hit": 1,
+		"rate_limit": 0,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"timeout": 8000,
+		"next": [
+			"IsleOfTimesEndFortressWall",
+			"[JumpBack]FerdinandInIsleOfTimesEndSwipeLeft"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"FerdinandInIsleOfTimesEndLeft": {
+		"desc": "时之尽头的孤岛左侧识别到费迪南德",
+		"recognition": "And",
+		"all_of": ["IsleOfTimesEndWindmill", "HasFerdinand"],
+		"rate_limit": 0,
+		"pre_delay": 0,
+		"post_delay": 0
+	},
+	"IsleOfTimesEndWindmill": {
+		"desc": "风车磨坊",
+		"recognition": "Or",
+		"any_of": [
+			{
+				"recognition": "And",
+				"all_of": [
+					"MazeCompleteStatus",
+					{
+						"recognition": "ColorMatch",
+						"method": 40,
+						"lower": [20, 30, 80],
+						"upper": [30, 50, 255],
+						"roi": "MazeCompleteStatus",
+						"roi_offset": [29, 0, 80, 0],
+						"count": 30,
+						"sub_name": "CompleteMazeNameColor"
+					},
+					{
+						"recognition": "OCR",
+						"expected": "风车磨坊|磨坊|风车",
+						"roi": "CompleteMazeNameColor",
+						"roi_offset": [-2, -2, 4, 4],
+						"only_rec": true
+					}
+				]
+			},
+			{
+				"recognition": "OCR",
+				"expected": "风车磨坊|磨坊|风车",
+				"roi": [0, 294, 504, 770]
+			}
 		]
 	},
 	"FerdinandInIsleOfTimesEndSwipeLeft": {
@@ -92,7 +168,7 @@
 		"end": [600, 800],
 		"duration": 300,
 		"pre_delay": 500,
-		"max_hit": 2,
+		"max_hit": 4,
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [193, 513, 358, 513],
@@ -113,8 +189,11 @@
 			"target": [193, 513, 358, 513],
 			"timeout": 3000
 		},
+		"timeout": 6000,
 		"next": [
-			"FerdinandInIsleOfTimesEndCrossFortress",
+			"FerdinandInIsleOfTimesEndCrossFortress"
+		],
+		"on_error": [
 			"IsleOfTimesEndFortressWall"
 		]
 	},
@@ -369,6 +448,7 @@
 	},
 	"AttackFerdinand": {
 		"desc": "微调费迪南德位置并点击",
+		"max_hit": 5,
 		"recognition": "And",
 		"all_of": ["HasFerdinand"],
 		"action": "Custom",
@@ -381,12 +461,13 @@
 			"target": [193, 513, 358, 513],
 			"timeout": 15000
 		},
+		"timeout": 20000,
 		"next": [
 			"FerdinandStartAttack",
 			"AttackFerdinand"
 		],
 		"on_error": [
-			"__ScenePrivateNextTrue"
+			"FerdinandRetry"
 		]
 	},
 	"FerdinandStartAttack": {

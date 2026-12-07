@@ -27,17 +27,18 @@
 	},
 	"BibiqiPrayLoop": {
 		"desc": "循环祈愿直到完成",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
 		"recognition": "And",
 		"all_of": ["InBibiqiPage"],
 		"next": [
 			"[JumpBack]CloseRewardPopup",
 			"[JumpBack]BibiqiExtraReward",
+			"[JumpBack]BibiqiPrayOnceToCollect",
 			"[JumpBack]BibiqiPray",
 			"BibiqiPrayDone"
-		],
-		"pre_delay": 0,
-		"post_delay": 500,
-		"rate_limit": 0
+		]
 	},
 	"BibiqiPray": {
 		"desc": "比比奇祈愿",
@@ -56,10 +57,35 @@
 			"__ScenePrivateNextTrue"
 		]
 	},
+	"BibiqiPrayOnceToCollect": {
+		"desc": "比比奇再祈愿1次可领取合成玉",
+		"recognition": "And",
+		"all_of": [
+			"BibiqiPray",
+			{
+				"recognition": "OCR",
+				"expected": "再祈愿1次|1次|1",
+				"roi": [198, 971, 182, 33],
+				"only_rec": true
+			}
+		],
+		"action": "Click",
+		"pre_delay": 0,
+		"post_delay": 2000,
+		"timeout": 6000,
+		"rate_limit": 0,
+		"next": [
+			"BibiqiExtraReward",
+			"[JumpBack]CloseRewardPopup"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
 	"BibiqiExtraReward": {
 		"desc": "比比奇祈愿次数奖励",
 		"recognition": "OCR",
-		"expected": "获取",
+		"expected": "点击获取|点击|获取",
 		"roi": [283, 343, 151, 150],
 		"action": "Click",
 		"target_offset": [0, 0, 0, 100],
@@ -71,7 +97,7 @@
 			"target": [272, 231, 234, 680],
 			"timeout": 5000
 		},
-		"timeout": 3000,
+		"timeout": 6000,
 		"next": [
 			"CloseRewardPopup"
 		],
@@ -85,10 +111,11 @@
 		"expected": "次数耗尽|耗尽",
 		"roi": [276, 772, 165, 63],
 		"next": [
+			"[JumpBack]BibiqiExtraReward",
 			"PressEsc"
 		],
 		"pre_delay": 0,
-		"post_delay": 0,
+		"post_delay": 2000,
 		"rate_limit": 0
 	}
 }

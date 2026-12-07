@@ -252,7 +252,7 @@
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [158, 618, 372, 463],
-			"timeout": 6000
+			"timeout": 3000
 		}
 	},
 	"AttackWraith": {
@@ -283,6 +283,7 @@
 			"target": [158, 618, 372, 463],
 			"timeout": 6000
 		},
+		"timeout": 8000,
 		"next": [
 			"CloseRewardPopup",
 			"[JumpBack]HandleBattleEnd",

@@ -5,26 +5,12 @@
 		"post_delay": 0,
 		"rate_limit": 0,
 		"max_hit": 1,
-		"anchor": {
-			"StewardPageGotoTargetTaskAnchor": "StewarPageGotoWeeklySoulMasterGuide"
-		},
-		"action": "Custom",
-		"custom_action": "ClearHitCount",
-		"custom_action_param": {
-			"nodes": [
-				"StewardPageFindTargetTask",
-				"StewardPageSwipeDown",
-				"StewardPageSwipeUp"
-			]
-		},
 		"next": [
-			"[JumpBack]StewardPageFindTargetTask",
 			"[JumpBack]SoulMasterGuideWeeklyCollect",
 			"[JumpBack]SoulMasterGuideWeeklyTaskEnable",
 			"SoulMasterGuideReward",
 			"SoulMasterGuideWeeklyDone",
-			"StewardPageTargetTaskNotFound",
-			"[JumpBack]SceneEnterSteward"
+			"[JumpBack]SceneEnterSoulMasterGuideWeeklyPage"
 		],
 		"focus": {"Node.Recognition.Succeeded": "开始任务:每周魂师指南"}
 	},
@@ -62,7 +48,10 @@
 	"SoulMasterGuideWeeklyDone": {
 		"desc": "魂师指南每周奖励已完成",
 		"recognition": "And",
-		"all_of": ["InSoulMasterGuideWeeklyPage"]
+		"all_of": ["InSoulMasterGuideWeeklyPage"],
+		"next": [
+			"SceneBack"
+		]
 	},
 	"SoulMasterGuideWeeklyCollect": {
 		"desc": "点击完成按钮领取每周奖励",

@@ -11,6 +11,7 @@ cache/
 
 # ===== 日志和调试 =====
 debug/
+history/
 
 # ===== 运行时配置 =====
 /config/

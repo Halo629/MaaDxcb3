@@ -51,11 +51,17 @@ target_include_directories(cpp-service PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     "${MAA_ROOT}/include"
     ${MEOJSON_INCLUDE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/ixwebsocket/include
 )
 
 target_link_directories(cpp-service PRIVATE "${MAA_ROOT}/lib")
 
+# IXWebSocket 预编译静态库（third_party/ixwebsocket，纯 ws:// 无 TLS）
 target_link_libraries(cpp-service PRIVATE
     MaaAgentServer
     MaaFramework
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/ixwebsocket/lib/ixwebsocket.lib
+    ws2_32
+    wsock32
+    shlwapi
 )

@@ -1,0 +1,10 @@
+{
+	"WxPusherStart": {
+		"desc": "消息推送",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"action": "Custom",
+		"custom_action": "WxPusher"
+	}
+}

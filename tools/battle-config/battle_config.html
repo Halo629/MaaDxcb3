@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自定义战斗配置</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6cff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 17.5L3 6V3h3l11.5 11.5'/><path d='M13 19l6-6'/><path d='M16 16l4 4'/><path d='M19 21l2-2'/></svg>">
 <style>
   :root {
     --bg: #f4f5fb;
@@ -29,7 +30,7 @@
   }
 
   .wrap {
-    max-width: 860px;
+    max-width: 1100px;
     margin: 0 auto;
     height: 100%;
     display: flex;
@@ -99,7 +100,7 @@
   }
   .ctab-add:hover { background: #e2e5ff; }
 
-  /* 规则列表：占满中间，内部滚动 */
+  /* 策略列表：占满中间，内部滚动 */
   .rule-card {
     flex: 1;
     min-height: 0;
@@ -108,17 +109,40 @@
   }
   .rule-scroll {
     flex: 1;
-    overflow-y: auto;
+    overflow: auto;
     padding-right: 4px;
   }
-  .rule-scroll::-webkit-scrollbar { width: 8px; }
+  .rule-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .rule-scroll::-webkit-scrollbar-thumb { background: #d3d7e8; border-radius: 4px; }
   .rule-scroll::-webkit-scrollbar-thumb:hover { background: #bcc2dc; }
+
+  .stage { margin-bottom: 16px; }
+  .stage:last-child { margin-bottom: 0; }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .stage-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stage-empty {
+    padding: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: #b0b5c4;
+    font-size: 13px;
+    text-align: center;
+  }
 
   .rule {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: max-content;
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -143,7 +167,107 @@
   }
 
   .field { display: flex; flex-direction: column; gap: 4px; }
-  .field label { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.3px; }
+  .field label { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.3px; text-align: center; }
+  .field .hint { font-size: 11px; color: #b0b5c4; text-align: center; }
+  .qmark {
+    display: inline-flex;
+    width: 15px;
+    height: 15px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: #e0e3ee;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    vertical-align: middle;
+  }
+  .tip-box {
+    position: fixed;
+    display: none;
+    width: 340px;
+    background: #1f2430;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-line;
+    z-index: 10000;
+    pointer-events: none;
+  }
+  .triggers {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .trigger-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .and-row {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .time-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .time-wrap input {
+    padding-right: 30px;
+  }
+  .time-wrap input::-webkit-inner-spin-button,
+  .time-wrap input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .time-wrap input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  .unit-inner {
+    position: absolute;
+    right: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .add-trigger {
+    height: 32px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .add-trigger:hover { background: #eef0ff; border-color: var(--primary); }
+  .trigger-del {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .trigger-del:hover { background: #fff0f2; color: var(--danger); }
   .field select, .field input {
     height: 36px;
     border: 1px solid var(--border);
@@ -270,7 +394,7 @@
     border-bottom: 1px solid var(--border);
     margin-bottom: 12px;
   }
-  .mode-label { font-size: 12px; color: var(--text-secondary); letter-spacing: 0.3px; }
+  .mode-label { display: flex; align-items: center; font-size: 12px; color: var(--text-secondary); letter-spacing: 0.3px; }
   .mode-switch {
     display: inline-flex;
     background: #f2f3f8;
@@ -294,6 +418,7 @@
   .mode-actions {
     margin-left: auto;
     display: flex;
+    align-items: center;
     gap: 8px;
   }
   .mini-btn {
@@ -327,6 +452,54 @@
     margin-left: auto;
   }
   .del:hover { background: #fff0f2; color: var(--danger); }
+  .drag-handle {
+    flex: none;
+    width: 18px;
+    height: 34px;
+    cursor: grab;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    letter-spacing: -2px;
+    user-select: none;
+    opacity: 0.55;
+  }
+  .drag-handle:hover { opacity: 1; }
+  .drag-handle:active { cursor: grabbing; }
+  .rule.dragging { opacity: 0.35; }
+  .rule.drag-over { border-color: var(--primary); border-style: dashed; background: #eef0ff; }
+  .rule.disabled { opacity: 0.55; }
+  .rule.disabled .idx { background: #b0b5c4; }
+  .switch {
+    flex: none;
+    position: relative;
+    width: 42px;
+    height: 22px;
+    cursor: pointer;
+  }
+  .switch input { display: none; }
+  .switch .slider {
+    position: absolute;
+    inset: 0;
+    background: #d3d7e8;
+    border-radius: 22px;
+    transition: background 0.15s;
+  }
+  .switch .slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.15s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
 
   /* 底部固定区 */
   .bottom {
@@ -449,7 +622,7 @@
   <div class="wrap">
     <div class="header">
       <h1>自定义战斗配置</h1>
-      <p>配置战斗中的技能与战吼规则</p>
+      <p>配置战斗中的技能与战吼策略</p>
     </div>
 
     <!-- 配置页签 -->
@@ -457,7 +630,7 @@
       <div class="config-tabs" id="configTabs"></div>
     </div>
 
-    <!-- 规则列表 -->
+    <!-- 策略列表 -->
     <div class="card rule-card">
       <div class="mode-row" id="modeRow"></div>
       <div class="rule-scroll" id="ruleList"></div>
@@ -482,7 +655,7 @@
   <div class="modal" id="importModal">
     <div class="modal-box">
       <h2>导入配置</h2>
-      <textarea id="codeInput" placeholder="粘贴编码后的战斗配置，点击「解码」还原规则"></textarea>
+      <textarea id="codeInput" placeholder="粘贴编码后的战斗配置，点击「解码」还原策略"></textarea>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="importCode()">解码</button>
         <button class="btn btn-ghost" onclick="closeImport()">取消</button>
@@ -503,12 +676,26 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <div class="tip-box" id="tipBox"></div>
 
 <script>
   const MAX_RULES = 20;
   const STORAGE_KEY = 'maadxcb3_battle_configs';
   const MAGIC = 'battle';
   const VERSION = 'v1';
+  function modeHelp() {
+    return [
+      '将按照配置的策略顺序执行，上一条策略执行完成后才会执行下一条。',
+      '触发条件中的时间为游戏中左上角显示的时间。',
+      '策略循环次数：该策略循环多少次。例如：第一次满豆吼第3列，第二次满豆再次吼第3列，则循环次数填2。选择「最大」则始终执行该策略。',
+    ].map((s, i) => (i + 1) + '. ' + s).join('\n');
+  }
+
+  const SOULTOMB_STAGES = [
+    { key: 'warmup', title: '暖机阶段', tip: '1.执行完暖机阶段的策略才会执行后续阶段的策略。\\n2.场景举例：魂墓即死周，暖机到一半进入 BOSS 阶段了，则会在该阶段的策略执行完成后，跳过小怪阶段，直接执行 BOSS 阶段的策略。' },
+    { key: 'mob', title: '小怪阶段', tip: '1.主要针对非即死周，小怪打的时间比较久，可以在完成暖机后，选择主 C 列战吼快速打小怪。\\n2.建议配置 5 豆以上才执行战吼，这样进 BOSS 时豆子数量比较充足。\\n3.小怪阶段的策略在进入BOSS阶段将会失效，即配置战吼次数或者策略循环次数为最大时，不会影响BOSS阶段的策略。\\n4.小怪阶段执行战吼或者放技能会先暂停游戏再执行动作，用于防止小怪切换波次时执行动作会失败，导致策略执行不准。' },
+    { key: 'boss', title: 'BOSS阶段', tip: '' },
+  ];
 
   const COLUMN_OPTIONS = [
     { value: 1, label: '第 1 列' },
@@ -517,6 +704,40 @@
   ];
   const SKILL_OPTIONS = [
     { value: 1, label: '小青' },
+  ];
+  const COUNT_OPTIONS = [
+    { value: 1, label: '1' },
+    { value: 2, label: '2' },
+    { value: 3, label: '3' },
+    { value: 4, label: '4' },
+    { value: 5, label: '5' },
+    { value: 6, label: '6' },
+    { value: 'max', label: '最大' },
+  ];
+  const BEAN_OPTIONS = [
+    { value: 1, label: '1' },
+    { value: 2, label: '2' },
+    { value: 3, label: '3' },
+    { value: 4, label: '4' },
+    { value: 5, label: '5' },
+    { value: 6, label: '6' },
+  ];
+  const LOOP_OPTIONS = [
+    { value: 1, label: '1' },
+    { value: 2, label: '2' },
+    { value: 3, label: '3' },
+    { value: 4, label: '4' },
+    { value: 5, label: '5' },
+    { value: 6, label: '6' },
+    { value: 7, label: '7' },
+    { value: 8, label: '8' },
+    { value: 9, label: '9' },
+    { value: 10, label: '10' },
+    { value: 'max', label: '最大' },
+  ];
+  const TYPE_OPTIONS = [
+    { value: 'skill', label: '使用技能' },
+    { value: 'cry', label: '战吼' },
   ];
 
   const state = { configs: [], current: 0 };
@@ -529,6 +750,20 @@
     setTimeout(() => t.classList.remove('show'), 1800);
   }
 
+  function showTip(e, text) {
+    const tip = document.getElementById('tipBox');
+    tip.textContent = text;
+    tip.style.display = 'block';
+    const r = e.currentTarget.getBoundingClientRect();
+    tip.style.left = (r.left + r.width / 2) + 'px';
+    tip.style.top = (r.top - 8) + 'px';
+    tip.style.transform = 'translate(-50%, -100%)';
+  }
+
+  function hideTip() {
+    document.getElementById('tipBox').style.display = 'none';
+  }
+
   function cur() { return state.configs[state.current]; }
 
   function saveToStorage() {
@@ -539,6 +774,59 @@
     return (m === 'stage' || m === 'soultomb') ? 'soultomb' : 'dps';
   }
 
+  function normalizeRule(r) {
+    if (!Array.isArray(r.triggers)) {
+      r.triggers = [{ trigger: r.trigger || 'bean', value: r.value ?? 6 }];
+    }
+    else {
+      r.triggers = r.triggers.map((t) => ({
+        trigger: (t && t.trigger) || 'bean',
+        value: t ? (t.value ?? 6) : 6,
+      }));
+    }
+    delete r.trigger;
+    delete r.value;
+    if (r.enabled === undefined) r.enabled = true;
+    return r;
+  }
+
+  // 打桩存 dpsRules；魂墓按三阶段存 soultombRules = { warmup, mob, boss }
+  function normalizeConfig(c) {
+    c.mode = normalizeMode(c.mode);
+
+    // 迁移旧的单 rules 字段
+    if (Array.isArray(c.rules)) {
+      const old = c.rules.map(normalizeRule);
+      delete c.rules;
+      if (c.mode === 'soultomb') c.soultombRules = { warmup: old, mob: [], boss: [] };
+      else c.dpsRules = old;
+    }
+
+    if (!Array.isArray(c.dpsRules)) c.dpsRules = [];
+    c.dpsRules = c.dpsRules.map(normalizeRule);
+
+    // 魂墓：兼容旧的数组格式（旧的魂墓规则整体归到暖机阶段）
+    if (Array.isArray(c.soultombRules)) {
+      c.soultombRules = { warmup: c.soultombRules.map(normalizeRule), mob: [], boss: [] };
+    }
+    if (!c.soultombRules || typeof c.soultombRules !== 'object') {
+      c.soultombRules = { warmup: [], mob: [], boss: [] };
+    }
+    c.soultombRules.warmup = (c.soultombRules.warmup || []).map(normalizeRule);
+    c.soultombRules.mob = (c.soultombRules.mob || []).map(normalizeRule);
+    c.soultombRules.boss = (c.soultombRules.boss || []).map(normalizeRule);
+
+    delete c.stages;
+    return c;
+  }
+
+  // 取当前模式/阶段对应的规则数组；魂墓需传 stage('warmup'|'mob'|'boss')，打桩忽略
+  function rulesOf(stage) {
+    const c = cur();
+    if (c.mode === 'soultomb') return c.soultombRules[SOULTOMB_STAGES[stage].key];
+    return c.dpsRules;
+  }
+
   function loadFromStorage() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -546,11 +834,7 @@
         const data = JSON.parse(raw);
         if (Array.isArray(data.configs) && data.configs.length > 0) {
           state.configs = data.configs;
-          state.configs.forEach((c) => {
-            c.mode = normalizeMode(c.mode);
-            if (!Array.isArray(c.rules)) c.rules = [];
-            delete c.stages;
-          });
+          state.configs.forEach((c) => normalizeConfig(c));
           state.current = Math.min(data.current || 0, state.configs.length - 1);
         }
       }
@@ -562,7 +846,8 @@
   }
 
   function addConfig() {
-    state.configs.push({ name: defaultName(), mode: 'dps', rules: [] });
+    const c = normalizeConfig({ name: defaultName(), mode: 'dps', dpsRules: [], soultombRules: { warmup: [], mob: [], boss: [] } });
+    state.configs.push(c);
     state.current = state.configs.length - 1;
     saveToStorage();
     render();
@@ -587,6 +872,9 @@
     state.current = i;
     saveToStorage();
     render();
+    // 切换配置后刷新编码字符串：生成过则重新生成，未生成过则为空
+    const c = state.configs[i];
+    document.getElementById('output').value = c.generated ? buildOutputText(c) : '';
   }
 
   function openRename(i) {
@@ -609,24 +897,85 @@
     render();
   }
 
-  function addRule() {
-    if (cur().rules.length >= MAX_RULES) {
+  function addRule(stage) {
+    if (rulesOf(stage).length >= MAX_RULES) {
       showToast('最多 ' + MAX_RULES + ' 条策略');
       return;
     }
-    cur().rules.push(
+    rulesOf(stage).push(
       cur().mode === 'soultomb'
-        ? { type: 'cry', trigger: 'bean', value: 4, column: 1, count: 1 }
-        : { type: 'cry', trigger: 'time', value: 5, column: 1, count: 1 }
+        ? { type: 'cry', triggers: [{ trigger: 'bean', value: 6 }], column: 1, count: 1, loop: 1, enabled: true }
+        : { type: 'cry', triggers: [{ trigger: 'time', value: 5 }], column: 1, count: 1, loop: 1, enabled: true }
     );
     saveToStorage();
     render();
   }
 
-  function removeRule(i) {
-    cur().rules.splice(i, 1);
+  function removeRule(stage, i) {
+    rulesOf(stage).splice(i, 1);
     saveToStorage();
     render();
+  }
+
+  function toggleRule(stage, i) {
+    const r = rulesOf(stage)[i];
+    r.enabled = r.enabled === false ? true : false;
+    saveToStorage();
+    render();
+  }
+
+  let dragIndex = -1;
+  let dragStage = null;
+  function onDragStart(stage, i, e) {
+    dragIndex = i;
+    dragStage = stage;
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', JSON.stringify({ stage, i })); } catch (err) {}
+    e.currentTarget.closest('.rule').classList.add('dragging');
+  }
+  function onDragEnd(e) {
+    dragIndex = -1;
+    dragStage = null;
+    document.querySelectorAll('.rule.dragging, .rule.drag-over').forEach((el) => {
+      el.classList.remove('dragging', 'drag-over');
+    });
+  }
+  function onDragOver(stage, i, e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const rule = e.currentTarget.closest('.rule');
+    if (dragIndex >= 0 && !(dragStage === stage && dragIndex === i)) {
+      rule.classList.add('drag-over');
+    }
+  }
+  function onDragLeave(e) {
+    e.currentTarget.closest('.rule').classList.remove('drag-over');
+  }
+  function onDrop(stage, i, e) {
+    e.preventDefault();
+    let from = dragIndex, fromStage = dragStage;
+    if (from < 0) {
+      try {
+        const d = JSON.parse(e.dataTransfer.getData('text/plain'));
+        from = d.i; fromStage = d.stage;
+      } catch (err) {}
+    }
+    document.querySelectorAll('.rule.dragging, .rule.drag-over').forEach((el) => {
+      el.classList.remove('dragging', 'drag-over');
+    });
+    dragIndex = -1; dragStage = null;
+    if (fromStage !== stage || isNaN(from) || from < 0 || from === i) return;
+    const rules = rulesOf(stage);
+    const [moved] = rules.splice(from, 1);
+    rules.splice(i, 0, moved);
+    saveToStorage();
+    render();
+  }
+
+  function defaultTriggers() {
+    return cur().mode === 'soultomb'
+      ? [{ trigger: 'bean', value: 6 }]
+      : [{ trigger: 'time', value: 5 }];
   }
 
   function applyRuleChange(r, key, value) {
@@ -635,47 +984,74 @@
       if (value === 'skill') {
         delete r.column;
         delete r.count;
+        delete r.loop;
         if (r.skill === undefined) r.skill = 1;
+        if (!Array.isArray(r.triggers)) r.triggers = defaultTriggers();
       } else {
         if (r.column === undefined) r.column = 1;
         if (r.count === undefined) r.count = 1;
+        if (r.loop === undefined) r.loop = 1;
         delete r.skill;
+        if (!Array.isArray(r.triggers)) r.triggers = defaultTriggers();
       }
-    }
-    if (key === 'trigger') {
-      if (value === 'boss' || value === 'none') {
-        delete r.value;
-      } else if (value === 'bean') {
-        if (r.value === undefined || r.value < 1 || r.value > 6) r.value = 4;
-      } else if (r.value === undefined || r.value < 0) {
-        r.value = 5;
-      }
-    }
-    if (key === 'value' && r.trigger === 'bean') {
-      r.value = Math.min(6, Math.max(1, r.value));
     }
     if (key === 'count') {
-      r.count = Math.min(10, Math.max(1, r.count));
+      if (r.count !== 'max') {
+        r.count = Math.min(6, Math.max(1, r.count));
+      }
+    }
+    if (key === 'loop') {
+      if (r.loop !== 'max') {
+        r.loop = Math.min(10, Math.max(1, r.loop));
+      }
     }
   }
 
-  function updateRule(i, key, value) {
-    applyRuleChange(cur().rules[i], key, value);
+  function updateRule(stage, i, key, value) {
+    applyRuleChange(rulesOf(stage)[i], key, value);
     saveToStorage();
     render();
   }
 
-  function stepField(i, field, delta) {
-    const r = cur().rules[i];
-    if (field === 'count') {
-      r.count = Math.min(10, Math.max(1, (r.count ?? 1) + delta));
-    } else {
-      const min = r.trigger === 'bean' ? 1 : 0;
-      const max = r.trigger === 'bean' ? 6 : 9999;
-      r.value = Math.min(max, Math.max(min, (r.value ?? min) + delta));
+  function updateTrigger(stage, i, ti, key, value) {
+    const r = rulesOf(stage)[i];
+    const t = r.triggers[ti];
+    t[key] = value;
+    if (key === 'trigger') {
+      if (value === 'bean') {
+        if (t.value === undefined || t.value < 1 || t.value > 6) t.value = 6;
+      } else if (value === 'time') {
+        if (t.value === undefined || t.value < 1 || t.value > 150) t.value = 5;
+      } else if (value === 'wait_skill') {
+        t.value = 1;
+      } else {
+        delete t.value;
+      }
+      if (r.triggers.some((x) => x.trigger === 'time')) {
+        r.loop = 1;
+      }
+    }
+    if (key === 'value') {
+      if (t.trigger === 'bean') {
+        t.value = Math.min(6, Math.max(1, t.value));
+      } else if (t.trigger === 'time') {
+        t.value = Math.min(150, Math.max(1, t.value));
+      }
     }
     saveToStorage();
     render();
+  }
+
+  function updateTriggerValue(stage, i, ti, val) {
+    const t = rulesOf(stage)[i].triggers[ti];
+    let v = parseInt(val) || 1;
+    if (t.trigger === 'bean') {
+      v = Math.min(6, Math.max(1, v));
+    } else if (t.trigger === 'time') {
+      v = Math.min(150, Math.max(1, v));
+    }
+    t.value = v;
+    saveToStorage();
   }
 
   function toggleCSelect(el) {
@@ -724,100 +1100,159 @@
     if (mode === 'soultomb') {
       return [
         { value: 'bean', label: '豆子数 ≥' },
-        { value: 'boss', label: '等待BOSS（魂墓适用）' },
         { value: 'none', label: '无' },
+        { value: 'wait_skill', label: '技能就绪' },
       ];
     }
     return [
-      { value: 'time', label: '第 x 秒' },
-      { value: 'bean', label: '豆子数 ≥ x' },
+      { value: 'time', label: '时间' },
+      { value: 'bean', label: '豆子数 ≥' },
+      { value: 'none', label: '无' },
+      { value: 'wait_skill', label: '技能就绪' },
     ];
   }
 
-  function renderRuleHtml(i, r, mode) {
+  function renderTriggerField(stage, i, r, mode) {
+    const t = (r.triggers || [])[0] || { trigger: 'none' };
+    const s = stage;
+    let valueHtml = '';
+    if (t.trigger === 'bean') {
+      valueHtml = cselectHtml(`updateTrigger(${s},${i},0`, 'value', t.value, BEAN_OPTIONS);
+    } else if (t.trigger === 'time') {
+      valueHtml = `<div class="time-wrap">
+        <input type="number" min="1" max="150" value="${t.value}" oninput="updateTriggerValue(${s},${i},0,this.value)" onchange="render()">
+        <span class="unit-inner">秒</span>
+      </div>`;
+    } else if (t.trigger === 'wait_skill') {
+      valueHtml = cselectHtml(`updateTrigger(${s},${i},0`, 'value', t.value, SKILL_OPTIONS);
+    }
+    return `<div class="field">
+      <label>触发条件</label>
+      <div class="triggers">
+        <div class="trigger-item">
+          ${cselectHtml(`updateTrigger(${s},${i},0`, 'trigger', t.trigger, triggerOptions(mode))}
+          ${valueHtml}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderRuleHtml(stage, i, r, mode) {
     const isCry = r.type === 'cry';
-    const needValue = r.trigger === 'time' || r.trigger === 'bean';
-    const isBean = r.trigger === 'bean';
+    const s = stage;
+
+    const hasTime = (r.triggers || []).some((t) => t.trigger === 'time');
+    const loopField = hasTime
+      ? ''
+      : `<div class="field">
+          <label>策略循环次数</label>
+          ${cselectHtml(`updateRule(${s},${i}`, 'loop', r.loop, LOOP_OPTIONS)}
+        </div>`;
 
     const extraField = isCry
       ? `<div class="field">
           <label>战吼列</label>
-          ${cselectHtml(`updateRule(${i}`, 'column', r.column, COLUMN_OPTIONS)}
+          ${cselectHtml(`updateRule(${s},${i}`, 'column', r.column, COLUMN_OPTIONS)}
         </div>
         <div class="field">
-          <label>次数</label>
-          <div class="stepper">
-            <input type="number" min="1" max="10" value="${r.count ?? 1}" onchange="updateRule(${i},'count',parseInt(this.value)||1)">
-            <div class="step-btns">
-              <button type="button" onclick="stepField(${i},'count',1)" title="增加">▲</button>
-              <button type="button" onclick="stepField(${i},'count',-1)" title="减少">▼</button>
-            </div>
-          </div>
-        </div>`
+          <label>战吼次数</label>
+          ${cselectHtml(`updateRule(${s},${i}`, 'count', r.count, COUNT_OPTIONS)}
+        </div>
+        ${loopField}`
       : `<div class="field">
           <label>技能</label>
-          ${cselectHtml(`updateRule(${i}`, 'skill', r.skill, SKILL_OPTIONS)}
+          ${cselectHtml(`updateRule(${s},${i}`, 'skill', r.skill, SKILL_OPTIONS)}
         </div>`;
 
-    const valueField = needValue
-      ? `<div class="field">
-          <label>${r.trigger === 'time' ? '秒数' : '豆子数'}</label>
-          <div class="stepper">
-            <input type="number" min="${isBean ? 1 : 0}"${isBean ? ' max="6"' : ''} value="${r.value}" onchange="updateRule(${i},'value',parseInt(this.value)||0)">
-            <div class="step-btns">
-              <button type="button" onclick="stepField(${i},'value',1)" title="增加">▲</button>
-              <button type="button" onclick="stepField(${i},'value',-1)" title="减少">▼</button>
-            </div>
-          </div>
-        </div>`
-      : '';
-
     return `
-      <div class="rule">
+      <div class="rule ${r.enabled === false ? 'disabled' : ''}"
+           ondragover="onDragOver(${s},${i}, event)"
+           ondragleave="onDragLeave(event)"
+           ondrop="onDrop(${s},${i}, event)">
+        <div class="drag-handle" draggable="true"
+             ondragstart="onDragStart(${s},${i}, event)"
+             ondragend="onDragEnd(event)" title="拖动排序">⋮⋮</div>
+        <label class="switch" title="${r.enabled === false ? '已停用' : '已启用'}">
+          <input type="checkbox" ${r.enabled !== false ? 'checked' : ''} onchange="toggleRule(${s},${i})">
+          <span class="slider"></span>
+        </label>
         <div class="idx">${i + 1}</div>
-        <div class="field">
-          <label>触发条件</label>
-          ${cselectHtml(`updateRule(${i}`, 'trigger', r.trigger, triggerOptions(mode))}
-        </div>
-        ${valueField}
+        ${renderTriggerField(stage, i, r, mode)}
         <div class="field">
           <label>动作</label>
-          ${cselectHtml(`updateRule(${i}`, 'type', r.type, [
-            { value: 'skill', label: '使用技能' },
-            { value: 'cry', label: '战吼' },
-          ])}
+          ${cselectHtml(`updateRule(${s},${i}`, 'type', r.type, TYPE_OPTIONS)}
         </div>
         ${extraField}
-        <button class="del" onclick="removeRule(${i})" title="删除">×</button>
+        <button class="del" onclick="removeRule(${s},${i})" title="删除">×</button>
       </div>`;
+  }
+
+  function renderStage(stage) {
+    const st = SOULTOMB_STAGES[stage];
+    const rules = cur().soultombRules[st.key];
+    const qmark = st.tip
+      ? `<span class="qmark" onmouseenter="showTip(event, '${st.tip}')" onmouseleave="hideTip()">?</span>`
+      : '';
+    let html = `<div class="stage">
+      <div class="stage-header">
+        <span class="stage-title">${st.title}${qmark}</span>
+        <button class="mini-btn" onclick="addRule(${stage})">＋ 添加策略</button>
+      </div>`;
+    if (rules.length === 0) {
+      html += '<div class="stage-empty">该阶段未配置策略</div>';
+    }
+    else {
+      rules.forEach((r, i) => {
+        html += renderRuleHtml(stage, i, r, 'soultomb');
+      });
+    }
+    html += '</div>';
+    return html;
   }
 
   function renderRules() {
     const list = document.getElementById('ruleList');
     const c = cur();
-    if (c.rules.length === 0) {
-      list.innerHTML = '<div class="empty">点击「添加策略」添加战斗配置</div>';
-      return;
+    if (c.mode === 'soultomb') {
+      list.innerHTML = SOULTOMB_STAGES.map((_, idx) => renderStage(idx)).join('');
     }
-    let html = '';
-    c.rules.forEach((r, i) => {
-      html += renderRuleHtml(i, r, c.mode);
-    });
-    list.innerHTML = html;
+    else {
+      if (c.dpsRules.length === 0) {
+        list.innerHTML = '<div class="empty">点击「添加策略」添加战斗配置</div>';
+        return;
+      }
+      let html = '';
+      c.dpsRules.forEach((r, i) => {
+        html += renderRuleHtml(-1, i, r, c.mode);
+      });
+      list.innerHTML = html;
+    }
+    alignRuleWidths();
+  }
+
+  function alignRuleWidths() {
+    const rules = Array.from(document.querySelectorAll('#ruleList .rule'));
+    if (rules.length === 0) return;
+    let maxW = 0;
+    rules.forEach((el) => { maxW = Math.max(maxW, el.scrollWidth); });
+    rules.forEach((el) => { el.style.minWidth = maxW + 'px'; });
   }
 
   function renderModeRow() {
     const row = document.getElementById('modeRow');
     const m = cur().mode || 'dps';
+    const addBtn = m === 'soultomb'
+      ? ''
+      : `<button class="mini-btn" onclick="addRule(-1)">＋ 添加策略</button>`;
     row.innerHTML = `
-      <span class="mode-label">策略</span>
       <div class="mode-switch">
         <button class="mode-btn ${m === 'soultomb' ? 'active' : ''}" onclick="setMode('soultomb')">魂墓策略</button>
         <button class="mode-btn ${m === 'dps' ? 'active' : ''}" onclick="setMode('dps')">打桩策略</button>
       </div>
       <div class="mode-actions">
+        <span class="mode-label">策略说明<span class="qmark" onmouseenter="showTip(event, modeHelp())" onmouseleave="hideTip()">?</span></span>
         <button class="mini-btn" onclick="openImport()">导入配置</button>
-        <button class="mini-btn" onclick="addRule()">＋ 添加策略</button>
+        ${addBtn}
       </div>`;
   }
 
@@ -842,8 +1277,8 @@
     document.getElementById('importModal').classList.remove('show');
   }
 
-  function encodeRules(mode, rules) {
-    const json = JSON.stringify({ mode, rules });
+  function encodeJson(obj) {
+    const json = JSON.stringify(obj);
     return btoa(unescape(encodeURIComponent(json)))
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
@@ -855,13 +1290,22 @@
     return JSON.parse(json);
   }
 
+  function buildOutputText(c) {
+    const payload = c.mode === 'soultomb'
+      ? { mode: 'soultomb', warmup: c.soultombRules.warmup, mob: c.soultombRules.mob, boss: c.soultombRules.boss }
+      : { mode: 'dps', rules: c.dpsRules };
+    const code = encodeJson(payload);
+    const url = `MaaDxcb3://${MAGIC}/${VERSION}/${code}`;
+    return `这是我的战斗配置，发给你啦~\n${url}\n👆 复制这段文字，粘贴到MaaDxcb3战斗配置中就能直接用`;
+  }
+
   function generate() {
     const c = cur();
-    const code = encodeRules(c.mode, c.rules);
-    const url = `MaaDxcb3://${MAGIC}/${VERSION}/${code}`;
-    const text = `这是我的战斗配置，发给你啦~\n${url}\n👆 复制这段文字，粘贴到MaaDxcb3战斗配置中就能直接用`;
+    const text = buildOutputText(c);
+    c.generated = true;
     document.getElementById('output').value = text;
-    showToast('已生成「' + cur().name + '」的配置');
+    const modeLabel = c.mode === 'soultomb' ? '魂墓策略' : '打桩策略';
+    showToast('已生成「' + c.name + '」的' + modeLabel + '配置');
   }
 
   function importCode() {
@@ -889,20 +1333,38 @@
         showToast('解码失败：格式不正确');
         return;
       }
-      let rules = data.rules;
-      if (!Array.isArray(rules) && Array.isArray(data.stages)) {
-        rules = data.stages.reduce((arr, s) => arr.concat(Array.isArray(s.rules) ? s.rules : []), []);
+      const mode = normalizeMode(data.mode);
+      const c = cur();
+      c.mode = mode;
+      if (mode === 'soultomb') {
+        let warmup = Array.isArray(data.warmup) ? data.warmup.map(normalizeRule) : [];
+        const mob = Array.isArray(data.mob) ? data.mob.map(normalizeRule) : [];
+        const boss = Array.isArray(data.boss) ? data.boss.map(normalizeRule) : [];
+        // 兼容旧的 rules/stages 格式
+        if (warmup.length === 0 && mob.length === 0 && boss.length === 0) {
+          let rules = data.rules;
+          if (!Array.isArray(rules) && Array.isArray(data.stages)) {
+            rules = data.stages.reduce((arr, s) => arr.concat(Array.isArray(s.rules) ? s.rules : []), []);
+          }
+          if (Array.isArray(rules)) warmup = rules.map(normalizeRule);
+        }
+        c.soultombRules = { warmup, mob, boss };
       }
-      if (!Array.isArray(rules) || rules.length === 0) {
-        showToast('解码失败：格式不正确');
-        return;
+      else {
+        let rules = data.rules;
+        if (!Array.isArray(rules) && Array.isArray(data.stages)) {
+          rules = data.stages.reduce((arr, s) => arr.concat(Array.isArray(s.rules) ? s.rules : []), []);
+        }
+        if (!Array.isArray(rules) || rules.length === 0) {
+          showToast('解码失败：格式不正确');
+          return;
+        }
+        c.dpsRules = rules.map(normalizeRule);
       }
-      cur().rules = rules;
-      cur().mode = normalizeMode(data.mode);
       saveToStorage();
       render();
       closeImport();
-      showToast('已导入 ' + rules.length + ' 条策略');
+      showToast('已导入配置');
     } catch (e) {
       showToast('解码失败：格式不正确');
     }

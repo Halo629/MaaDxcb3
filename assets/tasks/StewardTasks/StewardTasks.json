@@ -263,6 +263,7 @@
 				{
 					"name": "Yes",
 					"pipeline_override": {
+						"SoulTombLoop": {"max_hit": 1},
 						"StewardWeeklySoulMasterGuideSub": {"enabled": true}
 					},
 					"option": [

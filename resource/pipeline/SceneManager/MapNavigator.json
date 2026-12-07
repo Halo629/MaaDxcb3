@@ -6,7 +6,7 @@
 		"rate_limit": 0,
 		"next": [
 			"[JumpBack]SceneCollapseSideBar",
-			"[JumpBack]ZoomInMaxBefore",
+			"[JumpBack]ZoomInMax",
 			"SceneSelectDestination",
 			"[JumpBack]SceneClickCampFire",
 			"[JumpBack]SceneEnterMainPage"

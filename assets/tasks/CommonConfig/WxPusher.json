@@ -1,0 +1,94 @@
+{
+	"task": [
+		{
+			"name": "WxPusher",
+			"label": "📱WxPusher消息推送",
+			"description": "配置该任务，并填写你的SPT后，软件会将任务执行情况推送到你的手机。\nSPT请打开下面地址，然后用微信扫码获取。\nhttps://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg\n请勿泄漏SPT，SPT泄漏后，任意用户都可以给你发送消息！！！",
+			"entry": "WxPusherStart",
+			"group": ["pre_tasks"],
+			"option": ["WxPusherSpt", "WxPusherMode", "WxPusherStuckInterval"]
+		}
+	],
+	"option": {
+		"WxPusherSpt": {
+			"type": "input",
+			"label": "SPT",
+			"inputs": [
+				{
+					"name": "WxPusherSptValue",
+					"label": "SPT",
+					"pipeline_type": "string",
+					"default": ""
+				}
+			],
+			"pipeline_override": {
+				"WxPusherStart": {
+					"attach": {"spt": "{WxPusherSptValue}"}
+				}
+			}
+		},
+		"WxPusherMode": {
+			"type": "select",
+			"label": "推送模式",
+			"default_case": "Instant",
+			"cases": [
+				{
+					"name": "Instant",
+					"label": "即时推送",
+					"pipeline_override": {
+						"WxPusherStart": {
+							"attach": {"mode": "instant"}
+						}
+					}
+				},
+				{
+					"name": "Scheduled",
+					"label": "定时推送",
+					"pipeline_override": {
+						"WxPusherStart": {
+							"attach": {"mode": "scheduled"}
+						}
+					},
+					"option": ["WxPusherPushInterval"]
+				}
+			]
+		},
+		"WxPusherPushInterval": {
+			"type": "input",
+			"label": "推送间隔",
+			"inputs": [
+				{
+					"name": "WxPusherPushIntervalValue",
+					"label": "推送间隔（分钟）",
+					"pipeline_type": "int",
+					"verify": "^\\d+$",
+					"default": "5"
+				}
+			],
+			"pipeline_override": {
+				"WxPusherStart": {
+					"attach": {"push_interval": "{WxPusherPushIntervalValue}"}
+				}
+			}
+		},
+		"WxPusherStuckInterval": {
+			"type": "input",
+			"label": "任务卡住检测",
+			"description":"根据配置的时间，如果达到该时间未产生新的日志，则会推送任务可能卡住的消息。",
+			"inputs": [
+				{
+					"name": "WxPusherStuckIntervalValue",
+					"label": "卡住检测（分钟）",
+					"pipeline_type": "int",
+					"verify": "^\\d+$",
+					"default": "20"
+				}
+			],
+			"pipeline_override": {
+				"WxPusherStart": {
+					"attach": {"stuck_interval": "{WxPusherStuckIntervalValue}"}
+				}
+			}
+		}
+	}
+}

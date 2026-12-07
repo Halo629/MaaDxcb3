@@ -1,0 +1,172 @@
+{
+	"DummyTestStart": {
+		"desc": "木桩测试",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"action": "Custom",
+		"custom_action": "LoadBattleStrategy",
+		"next": [
+			"[JumpBack]ResetChallengeData",
+			"[JumpBack]EclipseHolySteedBattleStart",
+			"[JumpBack]EclipseHolySteedEntry",
+			"PrintChallengeResult",
+			"[JumpBack]SceneEnterMainPage"
+		]
+	},
+	"ResetChallengeData": {
+		"desc": "清空挑战伤害数据",
+		"max_hit": 1,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"action": "Custom",
+		"custom_action": "ResetChallengeData"
+	},
+	"PrintBattleStart": {
+		"desc": "打印战斗开始",
+		"max_hit": 1,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"action": "Custom",
+		"custom_action": "PrintBattleStart"
+	},
+	"EclipseHolySteedBattleStart": {
+		"desc": "蚀辉圣驹战斗",
+		"recognition": "And",
+		"all_of": ["InEclipseHolySteedPage", "BattleButton"],
+		"box_index": 1,
+		"action": "Click",
+		"post_delay": 500,
+		"anchor": {"BattleVictoryAction": "DummyBattleResult"},
+		"next": [
+			"BattleAI"
+		]
+	},
+	"EclipseHolySteedEntry": {
+		"desc": "点击蚀辉圣驹",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": ["InMainPage"],
+		"timeout": 8000,
+		"action": "Custom",
+		"custom_action": "ClearHitCount",
+		"custom_action_param": {
+			"nodes": ["PrintBattleStart"]
+		},
+		"next": [
+			"[JumpBack]PrintBattleStart",
+			"InEclipseHolySteedPage",
+			"[JumpBack]ClickEclipseHolySteed",
+			"[JumpBack]MainPageSwipeDown"
+		],
+		"on_error": [
+			"EclipseHolySteedNotFound"
+		]
+	},
+	"EclipseHolySteedNotFound": {
+		"desc": "未找到蚀辉圣驹",
+		"next": [
+			"TaskFail"
+		],
+		"focus": {"Node.Recognition.Succeeded": "未找到蚀辉圣驹"}
+	},
+	"ClickEclipseHolySteed": {
+		"desc": "点击蚀辉圣驹",
+		"pre_delay": 0,
+		"post_delay": 1000,
+		"rate_limit": 0,
+		"recognition": "OCR",
+		"expected": ["蚀辉圣驹|蚀辉|圣驹"],
+		"action": "Custom",
+		"custom_action": "AdjustPositionAndClick",
+		"custom_action_param": {
+			"target_offset": [32, -88, -68, -11]
+		},
+		"post_wait_freezes": {
+			"time": 500,
+			"target": [160, 373, 422, 346],
+			"timeout": 5000
+		}
+	},
+	"InEclipseHolySteedPage": {
+		"desc": "在蚀辉圣驹页面",
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "OCR",
+				"expected": ["蚀辉圣驹|蚀辉|圣驹"],
+				"roi": [291, 349, 134, 40],
+				"only_rec": true
+			},
+			"BattleButton"
+		],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"MainPageSwipeDown": {
+		"desc": "主页下滑",
+		"action": "Swipe",
+		"begin": [550, 700],
+		"end": [550, 900],
+		"duration": 300,
+		"max_hit": 1,
+		"post_delay": 1000
+	},
+	"DummyBattleResult": {
+		"desc": "木桩战斗结果",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": ["InBattleResult"],
+		"next": [
+			"[JumpBack]ConfirmButton",
+			"BattleDamage"
+		]
+	},
+	"BattleDamage": {
+		"desc": "木桩战斗伤害",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [14, 12, 150],
+				"upper": [20, 50, 255],
+				"roi": [176, 345, 364, 43],
+				"count": 50,
+				"sub_name": "DamageColor"
+			},
+			{
+				"recognition": "OCR",
+				"roi": "DamageColor",
+				"roi_offset": [-2, -2, 4, 4],
+				"sub_name": "DamageText"
+			}
+		],
+		"box_index": 1,
+		"action": "Custom",
+		"custom_action": "PrintBattleDamage",
+		"next": [
+			"HandleBattleResult"
+		]
+	},
+	"PrintChallengeResult": {
+		"desc": "打印挑战结果",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": ["InMainPage"],
+		"action": "Custom",
+		"custom_action": "PrintChallengeResult"
+	}
+}

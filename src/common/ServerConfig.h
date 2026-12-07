@@ -31,9 +31,9 @@ struct SwipeCol
 // 战斗配置通用参数
 struct BattleConfigParam
 {
-    int beanColorLower[3] = { 10, 80, 50 };   // ColorMatch 下界 (HSV: H,S,V, 豆子H≈14-30)
+    int beanColorLower[3] = { 10, 80, 10 };   // ColorMatch 下界 (HSV: H,S,V, 豆子H≈14-30)
     int beanColorUpper[3] = { 35, 255, 255 }; // ColorMatch 上界 (HSV: H,S,V)
-    int beanColorCount = 250;                 // ColorMatch 连通像素阈值（满豆~308-472px，恢复中~20-152px）
+    int beanColorCount = 400;                 
 
     SwipeCol cryCols[3] = { { 150, 1050, 150, 750 }, { 350, 1050, 350, 750 }, { 550, 1050, 550, 750 } };
     // ===== 技能参数 =====
@@ -103,6 +103,71 @@ const std::vector<std::pair<bool SoulUpgradeConfig::*, const char*>> soulFlags =
     { &SoulUpgradeConfig::soul_jihan, "极寒之魂" },     { &SoulUpgradeConfig::soul_baopo, "爆破之魂" },
     { &SoulUpgradeConfig::soul_chenyuan, "沉渊之魂" },  { &SoulUpgradeConfig::soul_kuangre, "狂热之魂" },
     { &SoulUpgradeConfig::soul_tianyun, "天陨之魂" },   { &SoulUpgradeConfig::soul_xianzu, "先祖之魂" },
+};
+
+// ===== 进阶战斗策略（网页生成编码解析）=====
+
+// 触发条件类型
+enum class TriggerType
+{
+    Time = 0,      // 时间（秒）
+    Bean = 1,      // 豆子数 >=
+    Mob = 2,       // 小怪阶段
+    Boss = 3,      // BOSS阶段
+    None = 4,      // 无
+    WaitSkill = 5, // 等待技能就绪
+};
+
+// 单个触发条件
+struct TriggerCondition
+{
+    TriggerType type = TriggerType::None;
+    int value = 0; // time: 1-150 秒；bean: 1-6 豆子数；wait_skill: 技能 1=小青
+};
+
+// 动作类型
+enum class RuleAction
+{
+    Cry = 0,   // 战吼
+    Skill = 1, // 使用技能
+};
+
+// 一条规则（策略）
+struct BattleRule
+{
+    RuleAction action = RuleAction::Cry;
+    std::vector<TriggerCondition> triggers; // 多个为"且"关系
+    int column = 1; // 战吼列 1/2/3
+    int count = 1;  // 战吼次数 1-6，-1 表示"最大"
+    int loop = 1;   // 策略循环次数 1-10，-1 表示"最大"
+    int skill = 0;  // 技能 0=无 1=小青
+    bool enabled = true; // 是否启用
+};
+
+// 战斗策略模式
+enum class BattleMode
+{
+    Dps = 0,      // 打桩策略
+    SoulTomb = 1, // 魂墓策略
+};
+
+// 战斗阶段（魂墓三阶段，打桩为 Dps）
+enum class BattleStage
+{
+    Dps = 0,    // 打桩（不分阶段）
+    Warmup = 1, // 魂墓暖机阶段
+    Mob = 2,    // 魂墓小怪阶段
+    Boss = 3,   // 魂墓 BOSS 阶段
+};
+
+// 完整战斗策略配置
+struct BattleStrategyConfig
+{
+    BattleMode mode = BattleMode::Dps;
+    std::vector<BattleRule> rules;       // 打桩策略
+    std::vector<BattleRule> warmupRules; // 魂墓：暖机阶段
+    std::vector<BattleRule> mobRules;    // 魂墓：小怪阶段
+    std::vector<BattleRule> bossRules;   // 魂墓：BOSS阶段
 };
 
 #endif

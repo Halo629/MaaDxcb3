@@ -10,14 +10,16 @@
 		"next": [
 			"[JumpBack]UnlockSimpleLevel",
 			"[JumpBack]UnlockHardLevel",
-			"UnlockNightmareLevel",
+			"[JumpBack]UnlockNightmareLevel",
+			"UnlockAllLevel",
 			"[JumpBack]RuinedTempleEntry"
 		]
 	},
 	"UnlockAllLevel": {
 		"desc": "所有难度已达成贪婪印记90+",
 		"recognition": "And",
-		"all_of": ["InRuinedTemple"]
+		"all_of": ["InRuinedTemple"],
+		"focus": {"Node.Recognition.Succeeded": "已90+印记通关三个难度"}
 	},
 	"CurrentLevelAlreadyUnlocked": {
 		"desc": "当前难度已解锁(贪婪印记90+)",
@@ -152,7 +154,7 @@
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [128, 527, 461, 134],
-			"timeout": 2000
+			"timeout": 1500
 		}
 	},
 	"GreedSeal100": {

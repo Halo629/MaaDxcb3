@@ -76,8 +76,8 @@
 		"recognition": "And",
 		"all_of": ["InCragfortMap"],
 		"next": [
-			"[JumpBack]CragfortMapClickWarden",
-			"CragfortMapGotoFrontline"
+			"CragfortMapGotoFrontline",
+			"[JumpBack]CragfortMapClickWarden"
 		]
 	},
 	"InstanceCragfortKeepGoing": {

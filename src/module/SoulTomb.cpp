@@ -138,7 +138,7 @@ MaaBool soulTombBattleAutoLowerLevel(
     MaaStringBuffer* outDetail)
 {
     auto attach = getNodeAttach(context, nodeName);
-    bool lowerOnFail = attach.get("lower_on_fail", json::value(true)).as_boolean();
+    bool lowerOnFail = attach.get("lower_on_fail", json::value(false)).as_boolean();
     int lowerFailCount = attach.get("lower_fail_count", json::value(5)).as_integer();
 
     if (lowerOnFail && g_soulTombConsecutiveFails >= lowerFailCount) {

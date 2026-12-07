@@ -25,4 +25,13 @@ public:
     static void info(const std::string& message, bool show = true, const std::string& color = "");
     static void warn(const std::string& message, bool show = true);
     static void error(const std::string& message, bool show = true);
+
+    // 获取最近输出到界面的日志（纯文本，供消息推送等使用）
+    static std::string getRecentLogs();
+
+    // 非阻塞取一条日志（生产者-消费者模型），有日志返回 true，无日志返回 false
+    static bool tryPopLog(std::string& out);
+
+    // 仅入队（不输出 stdout、不写文件），供消息推送消费者线程统一消费
+    static void pushLog(const std::string& message);
 };

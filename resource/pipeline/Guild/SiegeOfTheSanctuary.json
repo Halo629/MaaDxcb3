@@ -871,7 +871,7 @@
 	"SiegeOfTheSanctuaryGateEntry": {
 		"desc": "庇护所之围进入大门页面",
 		"recognition": "OCR",
-		"expected": "大门",
+		"expected": "大门|大|门",
 		"roi": [233, 1030, 250, 234],
 		"action": "Click",
 		"post_wait_freezes": {
@@ -882,9 +882,25 @@
 	},
 	"InSiegeOfTheSanctuaryGatePage": {
 		"desc": "在庇护所之围大门页面",
-		"recognition": "OCR",
-		"expected": "大门",
-		"roi": [63, 461, 171, 64]
+		"recognition": "Or",
+		"any_of": [
+			{
+				"recognition": "OCR",
+				"expected": "大门|大|门",
+				"roi": [120, 475, 69, 35],
+				"only_rec": true
+			},
+			{
+				"recognition": "OCR",
+				"expected": "大门|大|门|级",
+				"roi": [49, 446, 161, 166]
+			},
+			{
+				"recognition": "TemplateMatch",
+				"template": "guild/SiegeOfTheSanctuaryGateIcon.png",
+				"roi": [534, 134, 155, 217]
+			}
+		]
 	},
 	"SiegeOfTheSanctuaryIdol": {
 		"desc": "庇护所之围神像",

@@ -4,7 +4,7 @@
 			"name": "SummerLotusPond",
 			"label": "🪷夏夜荷塘",
 			"entry": "BranchActivityStart",
-			"group": ["activity_tasks"],
+			"group": ["158_branch_tasks"],
 			"option": [
 				"BranchActivitySoulTomb",
 				"BranchActivityReforge"
@@ -14,7 +14,7 @@
 			"name": "OdeFulSecludedCorridor",
 			"label": "🏮颂礼幽廊",
 			"entry": "BranchActivityStart",
-			"group": ["activity_tasks"],
+			"group": ["158_branch_tasks"],
 			"option": [
 				"BranchActivitySoulTomb",
 				"BranchActivityReforge"
@@ -24,7 +24,7 @@
 			"name": "HoardGoldInSeclusion",
 			"label": "❄️卧雪囤金",
 			"entry": "BranchActivityStart",
-			"group": ["activity_tasks"],
+			"group": ["158_branch_tasks"],
 			"option": [
 				"BranchActivitySoulTomb",
 				"BranchActivityReforge"

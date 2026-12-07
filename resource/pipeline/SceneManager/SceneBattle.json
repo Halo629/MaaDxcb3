@@ -112,20 +112,52 @@
 	},
 	"BattlePaused": {
 		"desc": "战斗已暂停",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
 		"recognition": "TemplateMatch",
 		"template": "battle/ResumeBattle.png",
 		"roi": [282, 1124, 159, 156]
+	},
+	"BattlePopup": {
+		"desc": "战斗弹框处理",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "And",
+		"all_of": ["ConfirmButton"],
+		"next": [
+			"BattleResumed",
+			"[JumpBack]ResumeBattle",
+			"[JumpBack]ConfirmButton"
+		]
 	},
 	"ResumeBattle": {
 		"desc": "恢复战斗",
 		"pre_delay": 0,
 		"post_delay": 0,
 		"rate_limit": 0,
-		"timeout": 2000,
+		"timeout": 1000,
 		"recognition": "TemplateMatch",
 		"template": "battle/ResumeBattle.png",
 		"roi": [282, 1124, 159, 156],
-		"action": "Click"
+		"action": "Click",
+		"next": [
+			"BattleResumed"
+		],
+		"on_error": [
+			"__ScenePrivateNextTrue"
+		]
+	},
+	"BattleResumed": {
+		"desc": "战斗已恢复",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"timeout": 2000,
+		"recognition": "TemplateMatch",
+		"template": "battle/PauseBattle.png",
+		"roi": [282, 1124, 159, 156]
 	},
 	"BattleFreeReviveCount": {
 		"desc": "战斗免费复活",
@@ -237,6 +269,7 @@
 		"post_delay": 1000,
 		"next": [
 			"[JumpBack]ConfirmButton",
+			"[JumpBack]BattleRaiseGuide",
 			"[Anchor]BattleVictoryAction",
 			"[Anchor]BattleFailedAction",
 			"[JumpBack]RaiseBattlePower",
@@ -296,6 +329,16 @@
 		"recognition": "OCR",
 		"expected": "如何提升战力|提升战力|战力",
 		"roi": [269, 256, 179, 60],
+		"next": [
+			"PressEsc"
+		]
+	},
+	"BattleRaiseGuide": {
+		"desc": "战斗后的提升指南弹框",
+		"recognition": "OCR",
+		"expected": "提升指南|提升|指南",
+		"roi": [296, 154, 126, 40],
+		"only_rec": true,
 		"next": [
 			"PressEsc"
 		]
@@ -439,5 +482,85 @@
 		"roi": [282, 966, 156, 66],
 		"action": "Click",
 		"post_delay": 500
+	},
+	"BeanColor": {
+		"desc": "豆子颜色",
+		"recognition": "ColorMatch",
+		"roi": [532, 1232, 26, 25],
+		"method": 40,
+		"lower": [10, 80, 50],
+		"upper": [35, 255, 255],
+		"count": 15
+	},
+	"NearrSixthBeanCount": {
+		"desc": "接近第6个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [532, 1232, 27, 26],
+		"threshold": 0.55,
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"SixthBeanCount": {
+		"desc": "第6个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [532, 1232, 27, 26],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"FifthBeanCount": {
+		"desc": "第5个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [559, 1230, 29, 28],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"FourthBeanCount": {
+		"desc": "第4个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [588, 1230, 29, 29],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"ThirdBeanCount": {
+		"desc": "第3个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [617, 1230, 28, 28],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"SecondBeanCount": {
+		"desc": "第2个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [645, 1230, 30, 29],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"FirstBeanCount": {
+		"desc": "第1个豆子",
+		"recognition": "TemplateMatch",
+		"template": "battle/bean.png",
+		"roi": [675, 1230, 28, 29],
+		"green_mask": true,
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
 	}
 }

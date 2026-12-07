@@ -182,8 +182,44 @@ static bool findSealStone(MaaContext* context, int num, MaaRect* outBox)
 
 } // namespace
 
+// 检查"剩余次数(剩余/总)"中已使用次数是否不为 3（仅已使用为 3 时正常扫荡，其余情况触发扫荡终止）
+MaaBool endlessWealthIsleRemainCountCheck(
+    MaaContext* context,
+    MaaTaskId taskId,
+    const char* nodeName,
+    const char* customRecognitionName,
+    const char* customRecognitionParam,
+    const MaaImageBuffer* image,
+    const MaaRect* roi,
+    void* transArg,
+    MaaRect* outBox,
+    MaaStringBuffer* outDetail)
+{
+    std::string text = ocrText(context, image, "EndlessWealthIsleRemainCount", "{}", nullptr);
+    if (text.empty()) {
+        return false;
+    }
+    // 提取所有数字序列：格式"剩余次数(剩余/总)"，第一个是剩余、第二个是总
+    std::vector<int> nums;
+    for (size_t i = 0; i < text.size();) {
+        if (text[i] >= '0' && text[i] <= '9') {
+            int v = 0;
+            while (i < text.size() && text[i] >= '0' && text[i] <= '9') {
+                v = v * 10 + (text[i] - '0');
+                ++i;
+            }
+            nums.push_back(v);
+        }
+        else {
+            ++i;
+        }
+    }
+    // 已使用次数 = 总次数 - 剩余次数 = 第二个 - 第一个；不为 3 时命中
+    return nums.size() >= 2 && (nums[1] - nums[0]) != 3;
+}
 
 void registerCustomEndlessWealthIsle(MaaResource* resource, void* userData)
 {
     registerCustomAction(resource, "EndlessWealthIsleAssignChallengeTimes", endlessWealthIsleAssignChallengeTimes, userData);
+    registerCustomRecognition(resource, "EndlessWealthIsleRemainCountCheck", endlessWealthIsleRemainCountCheck, userData);
 }

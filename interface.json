@@ -55,6 +55,26 @@
 			"default_expand": true
 		},
 		{
+			"name": "limited_map_tasks",
+			"label": "限时地图活动",
+			"default_expand": true
+		},
+		{
+			"name": "158_branch_tasks",
+			"label": "158树枝活动",
+			"default_expand": true
+		},
+		{
+			"name": "midas_touch_tasks",
+			"label": "引石类活动",
+			"default_expand": true
+		},
+		{
+			"name": "bounty_tasks",
+			"label": "悬赏类活动",
+			"default_expand": true
+		},
+		{
 			"name": "instance_tasks",
 			"label": "副本任务",
 			"default_expand": true
@@ -71,6 +91,7 @@
 		"assets/tasks/CommonConfig/Common.json",
 		// group: pre_tasks
 		"assets/tasks/CommonConfig/LaunchGame.json",
+		"assets/tasks/CommonConfig/WxPusher.json",
 		// group: daily_tasks
 		"assets/tasks/DailyTasks/DailyRewards.json",
 		"assets/tasks/StewardTasks/StewardTasks.json",
@@ -93,15 +114,25 @@
 		"assets/tasks/GuildActivity/GreatMarshExpedition.json",
 		//庇护所之围
 		"assets/tasks/GuildActivity/SiegeOfTheSanctuary.json",
-		// group: activity_tasks
+		// group 158_branch_tasks
+		//树枝活动：夏夜荷塘/颂礼幽廊/卧雪囤金
+		"assets/tasks/BranchActivity.json",
+		// midas_touch_tasks
+		//点石成金/引石化灵/萃石成英/织星成辉/塔罗牌/女巫的魔法盛宴
+		"assets/tasks/AlchemyActivity.json",
+		// bounty_tasks
 		//荣光复铸/桂影长歌/星夜之约
 		"assets/tasks/ActivityCollection1.json",
-		//引石化灵/萃石成英/织星成辉
-		"assets/tasks/AlchemyActivity.json",
+		//溯回之筳
+		"assets/tasks/RetraceBanquet.json",
 		//飞艇珍奇
 		"assets/tasks/AirshipTreasure.json",
+		// limited_map_tasks
+		// 月影群岛
+		"assets/tasks/MapActivity/MoonlightIsles.json",
 		//天界岛
 		//"assets/tasks/MapActivity/CelestialIsle.json",
+		// group: activity_tasks
 		//天选曜惠
 		"assets/tasks/ChosenRadiance.json",
 		//宫廷棋
@@ -116,33 +147,31 @@
 		"assets/tasks/HuntingGroundFeast.json",
 		//夜之狩猎
 		"assets/tasks/HuntingSeason.json",
-		//溯回之筳
-		"assets/tasks/RetraceBanquet.json",
 		//掠影之境
 		"assets/tasks/MapActivity/ShadowMirror.json",
 		//战斗计划
 		"assets/tasks/BattlePlan.json",
-		//树枝活动：夏夜荷塘/颂礼幽廊
-		"assets/tasks/BranchActivity.json",
-		// 月影群岛
-		"assets/tasks/MapActivity/MoonlightIsles.json",
 		// group: other_tasks
-		// 兑换码
-		"assets/tasks/OtherTask/RedeemCode.json",
-		// 奥术监考
-		"assets/tasks/OtherTask/ArcanePrison.json",
 		// 魔魂升级
 		"assets/tasks/OtherTask/MonsterSoulUpgrade.json",
-		// 装备重铸
-		"assets/tasks/OtherTask/ReforgeEquipment.json",
-		// 符文升级
-		"assets/tasks/OtherTask/RuneUpgrade.json",
 		// 魂墓
 		"assets/tasks/OtherTask/SoulTomb.json",
-		// 解锁食谱
-		"assets/tasks/OtherTask/RecipeUnlock.json",
+		// 打桩测试
+		"assets/tasks/OtherTask/DummyTest.json",
+		// 升格之路领主试炼
+		"assets/tasks/OtherTask/Ascension.json",
+		// 奥术监考
+		"assets/tasks/OtherTask/ArcanePrison.json",
+		// 兑换码
+		"assets/tasks/OtherTask/RedeemCode.json",
+		// 装备重铸
+		"assets/tasks/OtherTask/ReforgeEquipment.json",
 		// 刷银币
 		"assets/tasks/OtherTask/MazeSilverFarm.json",
+		// 符文升级
+		"assets/tasks/OtherTask/RuneUpgrade.json",
+		// 解锁食谱
+		"assets/tasks/OtherTask/RecipeUnlock.json",
 		// 无晴之海
 		"assets/tasks/OtherTask/SunlessSea.json",
 		// preset

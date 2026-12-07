@@ -549,10 +549,25 @@
 	"SignIn": {
 		"desc": "签到",
 		"max_hit": 1,
-		"recognition": "OCR",
-		"expected": "签到",
-		"roi": [325, 1186, 72, 33],
-		"only_rec": true,
+		"recognition": "And",
+		"all_of": [
+			{
+				"recognition": "OCR",
+				"expected": "签到",
+				"roi": [325, 1186, 72, 33],
+				"only_rec": true,
+				"sub_name": "SignInPos"
+			},
+			{
+				"recognition": "ColorMatch",
+				"method": 40,
+				"lower": [20, 50, 50],
+				"upper": [35, 255, 255],
+				"roi": "SignInPos",
+				"count": 50
+			}
+		],
+		"box_index": 1,
 		"action": "Click",
 		"post_delay": 500,
 		"timeout": 3000,

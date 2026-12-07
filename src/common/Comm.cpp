@@ -1718,6 +1718,8 @@ json::value getNodeAttach(MaaContext* context, const char* nodeName)
 // 全局用户配置（SaveConfig 写入，战斗/魔魂升级读取）
 UserBattleConfig g_user_battle;
 SoulUpgradeConfig g_user_soul;
+BattleStrategyConfig g_battle_strategy;
+bool g_battle_strategy_debug = false;
 
 // 把节点 attach 解析进全局结构体
 void parseUserConfig(const json::value& attach)
@@ -1743,6 +1745,14 @@ void parseUserConfig(const json::value& attach)
     g_user_battle.skill = (skill == "Xiaoqing") ? Skill_Xiaoqing : Skill_None;
     std::string cryColumn = attach.get("cry_column", json::value("0")).as_string();
     g_user_battle.cryColumn = (cryColumn == "Column1") ? 1 : (cryColumn == "Column3") ? 3 : (cryColumn == "Column2") ? 2 : 0;
+
+    // 进阶战斗策略（编码字符串）
+    g_battle_strategy = BattleStrategyConfig { };
+    std::string battleStrategy = attach.get("battle_strategy", json::value("")).as_string();
+    if (!battleStrategy.empty()) {
+        parseBattleStrategy(battleStrategy, g_battle_strategy);
+    }
+    g_battle_strategy_debug = attach.get("battle_strategy_debug", json::value(false)).as_boolean();
 
     // 魔魂升级配置
     g_user_soul = SoulUpgradeConfig { };
@@ -1790,6 +1800,179 @@ void parseUserConfig(const json::value& attach)
     g_user_soul.g3_heal = attach.get("g3_heal", json::value(false)).as_boolean();
     g_user_soul.group3_interval = parseDouble(attach.get("group3_interval", json::value("0")).as_string(), 0.0);
     g_user_soul.group3_heal = parseDouble(attach.get("group3_heal", json::value("0")).as_string(), 0.0);
+}
+
+// ──── 进阶战斗策略解析（网页生成编码）────
+
+static const std::string kBase64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+// base64url 解码（'-'→'+'、'_'→'/'，自动补 '=' padding）
+static std::string base64UrlDecode(const std::string& input)
+{
+    std::string data = input;
+    for (auto& c : data) {
+        if (c == '-') c = '+';
+        else if (c == '_') c = '/';
+    }
+    while (data.size() % 4 != 0) data += '=';
+
+    int table[256];
+    for (int i = 0; i < 256; ++i) table[i] = -1;
+    for (int i = 0; i < 64; ++i) table[(unsigned char)kBase64Chars[i]] = i;
+
+    std::string out;
+    out.reserve(data.size() / 4 * 3);
+    int val = 0;
+    int valb = -8;
+    for (unsigned char c : data) {
+        if (c == '=') break;
+        if (table[c] == -1) continue;
+        val = (val << 6) + table[c];
+        valb += 6;
+        if (valb >= 0) {
+            out.push_back(char((val >> valb) & 0xFF));
+            valb -= 8;
+        }
+    }
+    return out;
+}
+
+static TriggerType parseTriggerType(const std::string& s)
+{
+    if (s == "time") return TriggerType::Time;
+    if (s == "bean") return TriggerType::Bean;
+    if (s == "mob") return TriggerType::Mob;
+    if (s == "boss") return TriggerType::Boss;
+    if (s == "wait_skill") return TriggerType::WaitSkill;
+    return TriggerType::None;
+}
+
+static bool parseBattleRule(const json::value& rj, BattleRule& rule)
+{
+    rule.action = (rj.get("type", json::value("cry")).as_string() == "skill")
+        ? RuleAction::Skill : RuleAction::Cry;
+
+    // triggers 数组（多个为"且"关系）
+    if (rj.contains("triggers")) {
+        const json::value& arr = rj.at("triggers");
+        if (arr.is_array()) {
+            for (const json::value& tj : arr.as_array()) {
+                TriggerCondition tc;
+                tc.type = parseTriggerType(tj.get("trigger", json::value("none")).as_string());
+                tc.value = tj.get("value", json::value(0)).as_integer();
+                rule.triggers.push_back(std::move(tc));
+            }
+        }
+    }
+    // 兼容旧的单 trigger 格式 { trigger, value }
+    if (rule.triggers.empty() && rj.contains("trigger")) {
+        TriggerCondition tc;
+        tc.type = parseTriggerType(rj.get("trigger", json::value("none")).as_string());
+        tc.value = rj.get("value", json::value(0)).as_integer();
+        rule.triggers.push_back(std::move(tc));
+    }
+
+    rule.column = rj.get("column", json::value(1)).as_integer();
+    rule.skill = rj.get("skill", json::value(0)).as_integer();
+    rule.enabled = rj.get("enabled", json::value(true)).as_boolean();
+
+    // count / loop 可能是数字或 "max"（用 -1 表示"最大"）
+    if (rj.contains("count")) {
+        const json::value& cnt = rj.at("count");
+        rule.count = cnt.is_string() ? -1 : cnt.as_integer();
+    }
+    if (rj.contains("loop")) {
+        const json::value& lp = rj.at("loop");
+        rule.loop = lp.is_string() ? -1 : lp.as_integer();
+    }
+
+    return true;
+}
+
+bool parseBattleStrategy(const std::string& code, BattleStrategyConfig& out)
+{
+    // 1. 提取 base64url（支持完整分享文本或纯 base64url）
+    std::string b64;
+    const std::string prefix = "MaaDxcb3://battle/v1/";
+    size_t pos = code.find(prefix);
+    if (pos != std::string::npos) {
+        b64 = code.substr(pos + prefix.size());
+        size_t end = b64.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+        if (end != std::string::npos) b64 = b64.substr(0, end);
+    }
+    else {
+        for (char c : code) {
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_') {
+                b64 += c;
+            }
+        }
+    }
+    if (b64.empty()) return false;
+
+    // 2. base64url 解码 → JSON
+    auto j = json::parse(base64UrlDecode(b64));
+    if (!j || !j->is_object()) return false;
+
+    // 3. mode
+    out.mode = (j->get("mode", json::value("dps")).as_string() == "soultomb")
+        ? BattleMode::SoulTomb : BattleMode::Dps;
+
+    // 4. 解析规则
+    out.rules.clear();
+    out.warmupRules.clear();
+    out.mobRules.clear();
+    out.bossRules.clear();
+
+    auto parseArray = [&](const char* key, std::vector<BattleRule>& dst) {
+        if (!j->contains(key)) {
+            return;
+        }
+        const json::value& arr = j->at(key);
+        if (!arr.is_array()) {
+            return;
+        }
+        for (const json::value& rj : arr.as_array()) {
+            BattleRule rule;
+            if (parseBattleRule(rj, rule)) {
+                dst.push_back(std::move(rule));
+            }
+        }
+    };
+
+    if (out.mode == BattleMode::SoulTomb) {
+        parseArray("warmup", out.warmupRules);
+        parseArray("mob", out.mobRules);
+        parseArray("boss", out.bossRules);
+        return !out.warmupRules.empty() || !out.mobRules.empty() || !out.bossRules.empty();
+    }
+
+    parseArray("rules", out.rules);
+    return !out.rules.empty();
+}
+
+// LoadBattleStrategy 动作：从节点 attach 读取进阶战斗策略（编码 + debug），解析进全局并覆盖全局配置。
+// 各任务入口调用，实现任务级独立配置（不污染其他任务）。
+MaaBool loadBattleStrategyAct(
+    MaaContext* context,
+    MaaTaskId task_id,
+    const char* node_name,
+    const char* custom_action_name,
+    const char* custom_action_param,
+    MaaRecoId reco_id,
+    const MaaRect* box,
+    void* trans_arg)
+{
+    auto attach = getNodeAttach(context, node_name);
+    // 有独立编码才覆盖全局策略；空编码保留全局配置（ServerConfigStart 解析的）
+    std::string code = attach.get("battle_strategy", json::value("")).as_string();
+    if (!code.empty()) {
+        parseBattleStrategy(code, g_battle_strategy);
+    }
+    // 有独立 debug 开关才覆盖全局 debug，否则保留全局值
+    if (attach.contains("battle_strategy_debug")) {
+        g_battle_strategy_debug = attach.get("battle_strategy_debug", json::value(false)).as_boolean();
+    }
+    return true;
 }
 
 // SaveConfig 动作：读取当前节点 attach 并解析进全局结构体
@@ -2676,6 +2859,7 @@ void registerCustomComm(MaaResource* res, void* user_data)
     registerCustomAction(res, "ClearHitCount", ClearHitCountAct, user_data);
     registerCustomAction(res, "FailTask", FailTaskAct, user_data);
     registerCustomAction(res, "SaveConfig", SaveConfigAct, user_data);
+    registerCustomAction(res, "LoadBattleStrategy", loadBattleStrategyAct, user_data);
     registerCustomAction(res, "SubTask", SubTaskAct, user_data);
     registerCustomAction(res, "ShopAssistant", shopAssistant, user_data);
     registerCustomAction(res, "CarriageShopSlideBuy", CarriageShopSlideBuyAct, user_data);

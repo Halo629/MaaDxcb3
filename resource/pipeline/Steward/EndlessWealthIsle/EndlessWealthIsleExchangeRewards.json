@@ -443,10 +443,13 @@
 		"max_hit": 1,
 		"recognition": "TemplateMatch",
 		"template": "EndlessWealthIsle/SealStone10.png",
-		"roi": [2, 426, 718, 493],
+		"roi": [19, 160, 425, 1023],
 		"order_by": "Score",
-		"action": "Click",
-		"target_offset": [26, 38, -59, -107],
+		"action": "Custom",
+		"custom_action": "AdjustPositionAndClick",
+		"custom_action_param": {
+			"target_offset": [26, 38, -59, -107]
+		},
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [82, 250, 548, 765],
@@ -481,10 +484,13 @@
 		"max_hit": 1,
 		"recognition": "TemplateMatch",
 		"template": "EndlessWealthIsle/SealStone11.png",
-		"roi": [0, 380, 717, 695],
+		"roi": [30, 129, 511, 1128],
 		"order_by": "Score",
-		"action": "Click",
-		"target_offset": [36, 30, -65, -96],
+		"action": "Custom",
+		"custom_action": "AdjustPositionAndClick",
+		"custom_action_param": {
+			"target_offset": [36, 30, -65, -96]
+		},
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [82, 250, 548, 765],
@@ -521,8 +527,11 @@
 		"template": "EndlessWealthIsle/SealStone12.png",
 		"roi": [170, 284, 550, 600],
 		"order_by": "Score",
-		"action": "Click",
-		"target_offset": [43, 57, -76, -123],
+		"action": "Custom",
+		"custom_action": "AdjustPositionAndClick",
+		"custom_action_param": {
+			"target_offset": [43, 57, -76, -123]
+		},
 		"post_wait_freezes": {
 			"time": 500,
 			"target": [82, 250, 548, 765],
@@ -680,7 +689,7 @@
 		"desc": "兑换奖励向下滑动",
 		"action": "Swipe",
 		"begin": [450, 650],
-		"end": [450, 950],
+		"end": [450, 850],
 		"duration": 300,
 		"max_hit": 1,
 		"pre_delay": 0,

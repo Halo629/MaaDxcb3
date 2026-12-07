@@ -78,6 +78,13 @@ Powered by [MaaFramework](https://github.com/MaaXYZ/MaaFramework) & [MXU](https:
 - 💬 **用户 QQ 群**: [1126541763](https://qm.qq.com/q/XliBHJk5Sa)
   使用问题、功能建议、闲聊摸鱼，欢迎来撩~
 
+## ☕ 请我们喝咖啡
+
+如果 MaaDxcb3 帮你省下了不少时间，不妨请开发者喝杯咖啡？
+
+你的支持是我持续更新的最大动力！💖
+
+[<img width="200" alt="赞助我们" src="https://pic1.afdiancdn.com/static/img/welcome/button-sponsorme.png">](https://afdian.com/a/Halo629)
 
 ## 📄 License
 

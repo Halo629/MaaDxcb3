@@ -18,12 +18,12 @@ void registerCustomTreasureSage(MaaResource* res, void* user_data);
 void registerCustomWeeklySchedule(MaaResource* res, void* user_data);
 void registerCustomSteward(MaaResource* res, void* user_data);
 void registerCustomDarkSecretTreasure(MaaResource* res, void* user_data);
-void registerCustomBattleTimeTest(MaaResource* res, void* user_data);
 void registerCustomGreatMarshExpedition(MaaResource* res, void* user_data);
 void registerCustomExpressionRecognition(MaaResource* res, void* user_data);
 void registerCustomRedeemCode(MaaResource* res, void* user_data);
 void registerCustomRuneUpgrade(MaaResource* res, void* user_data);
 void registerCustomSilverFarm(MaaResource* res, void* user_data);
+void registerCustomWxPusher(MaaResource* res, void* user_data);
 
 void registerAllCustomRecognition(MaaResource* res, void* user_data)
 {
@@ -45,10 +45,10 @@ void registerAllCustomRecognition(MaaResource* res, void* user_data)
     registerCustomWeeklySchedule(res, user_data);
     registerCustomSteward(res, user_data);
     registerCustomDarkSecretTreasure(res, user_data);
-    registerCustomBattleTimeTest(res, user_data);
     registerCustomGreatMarshExpedition(res, user_data);
     registerCustomExpressionRecognition(res, user_data);
     registerCustomRedeemCode(res, user_data);
     registerCustomRuneUpgrade(res, user_data);
     registerCustomSilverFarm(res, user_data);
+    registerCustomWxPusher(res, user_data);
 }

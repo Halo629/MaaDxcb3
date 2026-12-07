@@ -6,6 +6,7 @@
 #include "MaaAgentServer/MaaAgentServerAPI.h"
 #include "MaaFramework/MaaAPI.h"
 
+#include "common/Comm.h"
 #include "common/Reco.h"
 #include "utils/LogUtils.h"
 
@@ -33,6 +34,9 @@ int main(int argc, char** argv)
     }
 
     MaaAgentServerJoin();
+
+    // 等待推送线程收尾（agent 断开后，最多 5 秒完成剩余日志推送，避免进程提前退出丢消息）
+    waitWxPusherFinish();
 
     MaaAgentServerShutDown();
     return 0;

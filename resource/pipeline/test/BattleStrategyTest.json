@@ -1,8 +1,33 @@
 {
 	"BattleTimeRec": {
+		"desc": "战斗时间识别",
+		"recognition": "Or",
+		"any_of": [
+			"BattleTimeInLeftUpScreenRec",
+			"BattleTimeInCenterScreenRec"
+		],
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0
+	},
+	"BattleTimeInLeftUpScreenRec": {
+		"desc": "屏幕左上角时间识别",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
 		"recognition": "OCR",
 		"expected": "\\d{2}:\\d{2}",
 		"roi": [139, 31, 65, 17],
+		"only_rec": true
+	},
+	"BattleTimeInCenterScreenRec": {
+		"desc": "屏幕中间时间识别",
+		"pre_delay": 0,
+		"post_delay": 0,
+		"rate_limit": 0,
+		"recognition": "OCR",
+		"expected": "\\d{2}:\\d{2}",
+		"roi": [323, 34, 75, 22],
 		"only_rec": true
 	},
 	"BattleTimeTestEntry": {

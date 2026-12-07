@@ -805,12 +805,14 @@
 			]
 		},
 		"BattleConfig": {
-			"type": "switch",
+			"type": "select",
 			"label": "战斗配置",
-			"default_case": "Yes",
+			"description": "默认配置：使用下方固定参数战斗策略；进阶配置：自定义战斗策略",
+			"default_case": "Default",
 			"cases": [
 				{
-					"name": "Yes",
+					"name": "Default",
+					"label": "默认配置",
 					"option": [
 						"ReserveBean",
 						"CryInterval",
@@ -820,7 +822,52 @@
 						"FirstSkillTime"
 					]
 				},
-				{"name": "No"}
+				{
+					"name": "Advanced",
+					"label": "进阶配置",
+					"option": ["BattleStrategyCode", "BattleStrategyDebug"]
+				}
+			]
+		},
+		"BattleStrategyCode": {
+			"type": "input",
+			"label": "进阶战斗配置",
+			"description": "打开项目目录下的 config/battle_config.html 文件，可视化配置战斗规则，生成编码字符串后粘贴到下方输入框。",
+			"inputs": [
+				{
+					"name": "BattleStrategyCodeValue",
+					"label": "策略字符串",
+					"pipeline_type": "string",
+					"default": ""
+				}
+			],
+			"pipeline_override": {
+				"ServerConfigStart": {
+					"attach": {"battle_strategy": "{BattleStrategyCodeValue}"}
+				}
+			}
+		},
+		"BattleStrategyDebug": {
+			"type": "switch",
+			"label": "显示战斗决策过程",
+			"default_case": "No",
+			"cases": [
+				{
+					"name": "Yes",
+					"pipeline_override": {
+						"ServerConfigStart": {
+							"attach": {"battle_strategy_debug": true}
+						}
+					}
+				},
+				{
+					"name": "No",
+					"pipeline_override": {
+						"ServerConfigStart": {
+							"attach": {"battle_strategy_debug": false}
+						}
+					}
+				}
 			]
 		},
 		"MonsterSoulUpgradeConfig": {

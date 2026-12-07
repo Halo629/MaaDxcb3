@@ -1,0 +1,89 @@
+{
+	"task": [
+		{
+			"name": "AscensionLord",
+			"label": "👿升格之路领主试炼",
+			"entry": "AscensionLordStart",
+			"group": ["other_tasks"],
+			"option": [
+				"AscensionLordChallengeCount",
+				"AscensionBattleStrategy"
+			]
+		}
+	],
+	"option": {
+		"AscensionBattleStrategy": {
+			"type": "switch",
+			"label": "战斗策略",
+			"description": "针对该任务单独配置战斗策略，未配置则使用启动游戏任务中的战斗配置。",
+			"default_case": "Yes",
+			"cases": [
+				{
+					"name": "Yes",
+					"option": [
+						"AscensionBattleStrategyDebug",
+						"AscensionBattleStrategyCode"
+					]
+				},
+				{"name": "No"}
+			]
+		},
+		"AscensionLordChallengeCount": {
+			"type": "input",
+			"label": "挑战次数",
+			"inputs": [
+				{
+					"name": "AscensionLordChallengeCountValue",
+					"label": "挑战次数",
+					"pipeline_type": "int",
+					"verify": "^\\d+$",
+					"default": "10"
+				}
+			],
+			"pipeline_override": {
+				"LordChallengeStart": {"max_hit": "{AscensionLordChallengeCountValue}"},
+				"LordChallengeComplete": {
+					"attach": {
+						"challenge_count": "{AscensionLordChallengeCountValue}"
+					}
+				}
+			}
+		},
+		"AscensionBattleStrategyCode": {
+			"type": "input",
+			"label": "进阶战斗配置",
+			"description": "打开项目目录下的 config/battle_config.html 文件，可视化配置战斗策略，生成编码字符串后粘贴到下方输入框。该战斗配置仅该任务生效，如想全局生效，可在启动任务中配置。",
+			"inputs": [
+				{
+					"name": "AscensionBattleStrategyCodeValue",
+					"label": "策略字符串",
+					"pipeline_type": "string",
+					"default": ""
+				}
+			],
+			"pipeline_override": {
+				"AscensionLordStart": {
+					"attach": {
+						"battle_strategy": "{AscensionBattleStrategyCodeValue}"
+					}
+				}
+			}
+		},
+		"AscensionBattleStrategyDebug": {
+			"type": "switch",
+			"label": "显示战斗决策",
+			"default_case": "No",
+			"cases": [
+				{
+					"name": "Yes",
+					"pipeline_override": {
+						"AscensionLordStart": {
+							"attach": {"battle_strategy_debug": true}
+						}
+					}
+				},
+				{"name": "No"}
+			]
+		}
+	}
+}

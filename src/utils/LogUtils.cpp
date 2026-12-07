@@ -7,11 +7,18 @@
 #include <fstream>
 #include <iostream>
 #include <mutex>
+#include <queue>
 
 namespace
 {
 std::ofstream g_file;
 std::mutex g_mutex;
+std::string g_logBuffer; // 最近输出到界面的日志（纯文本，供消息推送读取）
+
+// 生产者-消费者日志队列：write 入队，tryPopLog 消费
+std::queue<std::string> g_logQueue;
+std::mutex g_logQueueMutex;
+
 constexpr LogLevel kStdoutLevel = LogLevel::Info;
 
 const char* levelName(LogLevel lv)
@@ -112,6 +119,20 @@ void write(LogLevel lv, const std::string& message, const std::string& color = "
         std::cout << "<span style=\"color:" << color << "\">" << escapeHtml(message)
                   << "</span>" << std::endl;
     }
+
+    // 同步记录到内存缓冲区（纯文本，供消息推送读取），超出大小截断头部
+    g_logBuffer += message;
+    g_logBuffer += "\n";
+    constexpr size_t kMaxLogBuffer = 16 * 1024;
+    if (g_logBuffer.size() > kMaxLogBuffer) {
+        g_logBuffer.erase(0, g_logBuffer.size() - kMaxLogBuffer);
+    }
+
+    // 入队（生产者-消费者模型，供消息推送消费者线程消费）
+    {
+        std::lock_guard<std::mutex> lock(g_logQueueMutex);
+        g_logQueue.push(message);
+    }
 }
 }
 
@@ -141,4 +162,27 @@ void LogUtils::warn(const std::string& message, bool show)
 void LogUtils::error(const std::string& message, bool show)
 {
     write(LogLevel::Error, message, "#ef4444", show);
+}
+
+std::string LogUtils::getRecentLogs()
+{
+    std::lock_guard<std::mutex> lock(g_mutex);
+    return g_logBuffer;
+}
+
+bool LogUtils::tryPopLog(std::string& out)
+{
+    std::lock_guard<std::mutex> lock(g_logQueueMutex);
+    if (g_logQueue.empty()) {
+        return false; // 无日志
+    }
+    out = std::move(g_logQueue.front());
+    g_logQueue.pop();
+    return true;
+}
+
+void LogUtils::pushLog(const std::string& message)
+{
+    std::lock_guard<std::mutex> lock(g_logQueueMutex);
+    g_logQueue.push(message);
 }
